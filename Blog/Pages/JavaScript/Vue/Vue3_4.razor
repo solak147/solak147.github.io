@@ -14,7 +14,7 @@ const emit = defineEmits(['increment'])
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;button @@click="emit('increment', 1)"&gt;{{ label }} +1&lt;/button&gt;
+  &lt;button &#64;click="emit('increment', 1)"&gt;{{ label }} +1&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <h3>父元件：傳值並處理事件</h3>
 <pre><code class="html">&lt;script setup&gt;
@@ -26,7 +26,7 @@ const count = ref(0)
 
 &lt;template&gt;
   &lt;p&gt;數量：{{ count }}&lt;/p&gt;
-  &lt;CounterButton label="增加" @@increment="count += $event" /&gt;
+  &lt;CounterButton label="增加" &#64;increment="count += $event" /&gt;
 &lt;/template&gt;</code></pre>
 <p>Props 是唯讀輸入，不要在子元件直接修改。事件名稱可用小寫加連字號，例如 <code>update-value</code>。使用 <code>v-model</code> 時，Vue 3 元件慣例是 <code>modelValue</code> prop 搭配 <code>update:modelValue</code> 事件。</p>
 <h3>其他元件溝通方式</h3>

@@ -36,8 +36,8 @@ const cart = useCartStore()
 
 &lt;template&gt;
   &lt;p&gt;品項數：{{ cart.count }}&lt;/p&gt;
-  &lt;button @@click="cart.add({ id: Date.now(), name: '筆記本' })"&gt;加入&lt;/button&gt;
-  &lt;button @@click="cart.clear()"&gt;清空&lt;/button&gt;
+  &lt;button &#64;click="cart.add({ id: Date.now(), name: '筆記本' })"&gt;加入&lt;/button&gt;
+  &lt;button &#64;click="cart.clear()"&gt;清空&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <p>Pinia 沒有 Vuex 必須透過 mutation 修改狀態的限制。若要解構 store 的響應式 state/getter，可使用 <code>storeToRefs</code>；action 可直接從 store 解構。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 08：Pinia 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Pinia 定義共享狀態、衍生值與 actions，並安裝到 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }

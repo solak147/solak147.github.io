@@ -35,7 +35,7 @@ onMounted(loadPosts)
   &lt;ul v-else&gt;
     &lt;li v-for="post in posts" :key="post.id"&gt;{{ post.title }}&lt;/li&gt;
   &lt;/ul&gt;
-  &lt;button @@click="loadPosts" :disabled="loading"&gt;重新載入&lt;/button&gt;
+  &lt;button &#64;click="loadPosts" :disabled="loading"&gt;重新載入&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <p>實際專案需依 API 規格處理授權、回應格式與取消請求；不要把秘密金鑰放在前端程式碼。</p>
 <h3>抽成 Composable</h3>

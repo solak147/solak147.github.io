@@ -18,7 +18,7 @@ function submit() {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;form @@submit.prevent="submit"&gt;
+  &lt;form &#64;submit.prevent="submit"&gt;
     &lt;label&gt;名稱 &lt;input v-model.trim="name" /&gt;&lt;/label&gt;
     &lt;p v-if="error" role="alert"&gt;{{ error }}&lt;/p&gt;
     &lt;label&gt;&lt;input type="checkbox" v-model="agreed" /&gt; 我已確認&lt;/label&gt;
@@ -34,7 +34,7 @@ function removeTask(id) {
 }</code></pre>
 <pre><code class="html">&lt;li v-for="task in tasks" :key="task.id"&gt;
   {{ task.text }}
-  &lt;button @@click="removeTask(task.id)"&gt;刪除&lt;/button&gt;
+  &lt;button &#64;click="removeTask(task.id)"&gt;刪除&lt;/button&gt;
 &lt;/li&gt;</code></pre>
 <p>資料項目使用穩定 ID 作為 key。把新增、刪除與驗證集中在有名稱的函式，模板就能專注描述畫面。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 06：表單、列表與驗證"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 v-model、表單修飾子、列表 key 與基本驗證完成 Vue 3 互動介面。"; await base.SetParametersAsync(ParameterView.Empty); } }
