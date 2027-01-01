@@ -24,9 +24,11 @@
         <div class="reading-column">
             <div class="content-kicker"><span class="kicker-line"></span> NOTES ON BUILDING THINGS</div>
             <article class="content">
-                <CascadingValue Value="@seo" Name="seo">
-                    @Body
-                </CascadingValue>
+                <div class="route-view" @key="Nav.Uri">
+                    <CascadingValue Value="@seo" Name="seo">
+                        @Body
+                    </CascadingValue>
+                </div>
             </article>
             <footer class="site-footer">
                 <span>中二病也要寫程式</span>
@@ -47,9 +49,14 @@
 
     public Seo seo = new();
     private bool isMenuOpen;
+    private string? lastRenderedUri;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (lastRenderedUri is not null && lastRenderedUri != Nav.Uri)
+            await JSRT.InvokeVoidAsync("scrollToTop");
+        lastRenderedUri = Nav.Uri;
+
         if (seo.isDrawCode)
             await JSRT.InvokeVoidAsync("drawCode");
         await base.OnAfterRenderAsync(firstRender);
