@@ -75,7 +75,31 @@
   </url>
 
   <url>
-    <loc>https://solak147.github.io/vue1/</loc>   
+    <loc>https://solak147.github.io/vue3-1/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-2/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-3/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-4/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-5/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-6/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-7/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-8/</loc>
+  </url>
+  <url>
+    <loc>https://solak147.github.io/vue3-9/</loc>
   </url>
 
   <url>
@@ -155,14 +179,6 @@
   </url>
 
   <url>
-    <loc>https://solak147.github.io/vueemit/</loc>
-  </url>
-
-  <url>
-    <loc>https://solak147.github.io/vuefilter/</loc>
-  </url>
-
-  <url>
     <loc>https://solak147.github.io/cssboxsize/</loc>
   </url>
 
@@ -172,17 +188,9 @@
   </url>
 
   <url>
-    <loc>https://solak147.github.io/vuevuex/</loc>
-  </url>
-
-  <url>
     <loc>https://solak147.github.io/vueaxios/</loc>
   </url>
 
-  <url>
-    <loc>https://solak147.github.io/vuerender/</loc>
-  </url>
-  
   <url>
     <loc>https://solak147.github.io/nuxt2build/</loc>
   </url>
@@ -193,10 +201,6 @@
 
   <url>
     <loc>https://solak147.github.io/vueloadsh/</loc>
-  </url>
-
-  <url>
-    <loc>https://solak147.github.io/vuecomponentstr/</loc>
   </url>
 
   <url>
