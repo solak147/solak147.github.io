@@ -122,3 +122,19 @@ a:hover { color: #b17a3d; }
     .home-meta { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 25px; }
     .desktop-break { display: none; }
 }
+
+/* Keep the new shell in control of the legacy scoped layout rules. */
+html, body { overflow-x: hidden; }
+.page-shell > .sidebar {
+    position: fixed;
+    width: 286px;
+    height: 100vh;
+    background: radial-gradient(ellipse at 0 0, rgba(193, 151, 91, .12), transparent 42%), linear-gradient(155deg, #1c2e26 0%, #17251f 70%, #15221d 100%);
+}
+.main-panel article.content { width: auto; min-height: calc(100vh - 166px); }
+@media (max-width: 900px) {
+    .page-shell > .sidebar { width: 258px; }
+}
+@media (max-width: 700px) {
+    .page-shell > .sidebar { width: min(84vw, 320px); height: 100vh; }
+}
