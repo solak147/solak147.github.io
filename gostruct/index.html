@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5"><base href="/"><link href="css/bootstrap/bootstrap.min.css" rel="stylesheet"><link href="css/app.css" rel="stylesheet"><link href="Blog.styles.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap" rel="stylesheet"><link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet"><link rel="stylesheet" href="css/a11y-dark.min.css"><link rel="stylesheet" href="css/custom.css"><script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7750788533596067" crossorigin="anonymous"></script><!--!--><title>Golang Struct</title><!--!--><!--!--><meta name="keywords" content="Golang Struct" b-p6zcnqvy2k=""><!--!--><meta name="description" content="在Go語言中，結構體（struct）是一種用戶自定義的覆合數據類型，它允許你將不同類型的字段組合在一起，形成一個新的數據結構。
+            結構體在Go語言中被廣泛用於組織和表示覆雜的數據。它可以包含各種類型的字段，例如整數、浮點數、字符串、布爾值、指針、切片、映射和其他結構體等。
+            struct 宣告方式如下: var user1 *Person // nil，user2 := &amp;Person{} // {}，user2.firstName 會是 &quot;，user3 := new(Person)    // {}，user3.firstName 會是 &quot;" b-p6zcnqvy2k=""><!--!--><meta property="og:title" content="Golang Struct" b-p6zcnqvy2k=""><!--!--><meta property="og:description" content="在Go語言中，結構體（struct）是一種用戶自定義的覆合數據類型，它允許你將不同類型的字段組合在一起，形成一個新的數據結構。
+            結構體在Go語言中被廣泛用於組織和表示覆雜的數據。它可以包含各種類型的字段，例如整數、浮點數、字符串、布爾值、指針、切片、映射和其他結構體等。
+            struct 宣告方式如下: var user1 *Person // nil，user2 := &amp;Person{} // {}，user2.firstName 會是 &quot;，user3 := new(Person)    // {}，user3.firstName 會是 &quot;" b-p6zcnqvy2k=""><!--!--><meta name="twitter:title" content="Golang Struct" b-p6zcnqvy2k=""><!--!--><meta name="twitter:description" content="在Go語言中，結構體（struct）是一種用戶自定義的覆合數據類型，它允許你將不同類型的字段組合在一起，形成一個新的數據結構。
+            結構體在Go語言中被廣泛用於組織和表示覆雜的數據。它可以包含各種類型的字段，例如整數、浮點數、字符串、布爾值、指針、切片、映射和其他結構體等。
+            struct 宣告方式如下: var user1 *Person // nil，user2 := &amp;Person{} // {}，user2.firstName 會是 &quot;，user3 := new(Person)    // {}，user3.firstName 會是 &quot;" b-p6zcnqvy2k=""></head><body><div id="app" style="width:100%;min-height:100vh"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--> <!--!--><!--!--><!--!--><div class="page-shell" b-p6zcnqvy2k=""><button class="mobile-menu-button" type="button" aria-label="開啟導覽選單" b-p6zcnqvy2k=""><!--!--><span b-p6zcnqvy2k=""></span><span b-p6zcnqvy2k=""></span></button><!--!--> <button class="sidebar-backdrop" type="button" aria-label="關閉導覽選單" b-p6zcnqvy2k=""></button><!--!--><aside class="sidebar" aria-label="文章分類導覽" b-p6zcnqvy2k=""><!--!--><!--!--><header class="sidebar-brand" b-wtm1afifms=""><a class="brand-link" href="./" b-wtm1afifms=""><span class="brand-mark" b-wtm1afifms="">中</span> <span class="brand-copy" b-wtm1afifms=""><strong b-wtm1afifms="">中二病也要寫程式</strong><small b-wtm1afifms="">DEVELOPER JOURNAL</small></span></a></header><nav b-wtm1afifms=""><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none navlist"><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Vue 3 教學</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_2=""><div class="mud-collapse-wrapper" _bl_3=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->01｜認識 Vue 3 與建立專案</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->02｜模板語法與指令</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-3" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->03｜響應式、Computed 與 Watch</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-4" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->04｜元件、Props 與 Emits</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-5" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->05｜生命週期與 DOM Refs</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-6" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->06｜表單、列表與驗證</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-7" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->07｜Vue Router 路由</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-8" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->08｜Pinia 狀態管理</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-9" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->09｜API、Composable 與收尾</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-10" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->10｜進階路由與導覽守衛</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-11" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->11｜Transition、Teleport 與 KeepAlive</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-12" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->12｜自訂指令與 Plugin</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-13" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->13｜效能與非同步元件</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue3-14" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->14｜元件測試</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Vue 2 教學（維護舊專案）</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_4=""><div class="mud-collapse-wrapper" _bl_5=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->01｜版本定位與專案入門</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->02｜模板、指令與表單</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-3" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->03｜資料、Computed、Watch 與生命週期</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-4" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->04｜元件、Props、Events 與 Slots</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-5" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->05｜Vue 2 響應式限制</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-6" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->06｜Vue Router 3</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-7" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->07｜Vuex 3 狀態管理</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-8" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->08｜API 與 Axios</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vue2-9" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->09｜Vue 2 到 Vue 3 遷移對照</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Vue 套件／部署補充</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_6=""><div class="mud-collapse-wrapper" _bl_7=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vuegzip" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->gzip 壓縮</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vueaxios" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Axios 套件</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vueswiper" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Swiper 套件</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vuevideo" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Video.js 套件</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/vueloadsh" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Lodash 套件</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Nuxt</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_8=""><div class="mud-collapse-wrapper" _bl_9=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/nuxt1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Nuxt 生命週期</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/nuxt2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Nuxt 使用 axios、proxy 解決跨域請求 (CORS)</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/nuxt2build" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Nuxt2打包部署到線上</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/nuxt3env" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Nuxt3 + TypeScript + ESLint + Prettier 環境建置</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/nuxt3tailwindcss" rel="" class="mud-nav-link"><div class="mud-nav-link-text">Nuxt3 use TailwindCss</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">JavaScript</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_10=""><div class="mud-collapse-wrapper" _bl_11=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascript1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Promise 簡介</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascript2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->使用 Promise 達到同步等待js資源載入</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascript3" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->傳統函式 VS 箭頭函式</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascript4" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Cookie、LocalStorage、SessionStorage 差異</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascriptIframe" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->iframe子頁面跨域向父頁面傳遞消息</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascriptGA" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Google Analytics (GA4) 分析追蹤網站</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/javascriptHistoryBack" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->阻止行動裝置觸發返回事件</div></a></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Typescript</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_26=""><div class="mud-collapse-wrapper" _bl_27=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/tswebpack" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Webpack 環境建構</div></a></div></div></div></div></div></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">CSS</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_12=""><div class="mud-collapse-wrapper" _bl_13=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/css1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->EM 與 REM 的差異</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/css2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->VH、VW、VMIN、VMAX</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/css3" rel="" class="mud-nav-link"><div class="mud-nav-link-text">Display Flex</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/cssboxsize" rel="" class="mud-nav-link"><div class="mud-nav-link-text">Box-sizing</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/cssRatio" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->實現固定寬高比</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/cssanim" rel="" class="mud-nav-link"><div class="mud-nav-link-text">[pkg] Animate.css</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Blazor</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_14=""><div class="mud-collapse-wrapper" _bl_15=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/blazor1" rel="" class="mud-nav-link"><div class="mud-nav-link-text">StateHasChanged</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/blazor2" rel="" class="mud-nav-link"><div class="mud-nav-link-text">Service Lifetime</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Flutter</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-navgroup-collapse" style="" _bl_16=""><div class="mud-collapse-wrapper" _bl_17=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/flutterenv" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->環境建置</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/flutter1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->編譯錯誤 : missing an input or output annotation</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/flutter2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->什麼是 Bloc Design Pattern</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/flutter3" rel="" class="mud-nav-link"><div class="mud-nav-link-text">MaterialApp</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Go</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_18=""><div class="mud-collapse-wrapper" _bl_19=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/goenv" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->開發環境建置</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gomod" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->go mod 介紹</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/go1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->通道 Channel</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gostruct" rel="" class="mud-nav-link active"><div class="mud-nav-link-text">Struct</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gocsrf" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->CSRF - Cross-Site Request Forgery（跨站請求偽造）</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gosyncme" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->同步 MySql ElasticSearch</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gogin" rel="" class="mud-nav-link"><div class="mud-nav-link-text">[Gin]</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gorouter" rel="" class="mud-nav-link"><div class="mud-nav-link-text">[Gin] Router</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gogorm" rel="" class="mud-nav-link"><div class="mud-nav-link-text">[Gin] GORM</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">C#</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_20=""><div class="mud-collapse-wrapper" _bl_21=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/csharp1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->C#基礎 - new vs overrvide</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/csharp2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->ASP.NET Core Web API 訊息處理器</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/csharp3" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->多國語系</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Dart</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_22=""><div class="mud-collapse-wrapper" _bl_23=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/dart1" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Dart基礎 - 初入 Dart</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/dart2" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Dart基礎 - 建構式</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/dart3" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Dart基礎 - @immutable</div></a></div></div></div></div></div></div><!--!--><!--!--><div class="mud-nav-group"><button tabindex="0" class="mud-nav-link mud-ripple mud-expanded"><!--!--><svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"></path></svg><div class="mud-nav-link-text">Web Deploy</div><!--!--><svg class="mud-icon-root mud-svg-icon mud-icon-size-medium mud-nav-link-expand-icon mud-transform" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><!--!--><path d="M0 0h24v24H0z" fill="none"></path><path d="M7 10l5 5 5-5z"></path></svg></button><!--!--><!--!--><div class="mud-collapse-container mud-collapse-entered mud-navgroup-collapse" style="height:auto" _bl_24=""><div class="mud-collapse-wrapper" _bl_25=""><div class="mud-collapse-wrapper-inner"><!--!--><div class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none"><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/githubpage" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Blazor WebAssembly 使用 Github Pages 進行部屬</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gcpvm" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->Google Cloud Platform 創建虛擬主機 (VM) 來架設網站</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/gcpdocker" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->使用 Docker 建立 MySQL</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/reactsnap" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->SEO 優化 - SPA react-snap 預渲染</div></a></div><!--!--><!--!--><div class="mud-nav-item mud-ripple"><!--!--><a href="/h5seo" rel="" class="mud-nav-link"><div class="mud-nav-link-text"><!--!-->SEO 優化 - HTM5 語意標籤（Semantic Elements)</div></a></div></div></div></div></div></div></div></nav></aside><!--!--><main class="main-panel" b-p6zcnqvy2k=""><div class="reading-column" b-p6zcnqvy2k=""><!--!--><div class="content-kicker" b-p6zcnqvy2k=""><span class="kicker-line" b-p6zcnqvy2k=""></span> NOTES ON BUILDING THINGS</div><article class="content" b-p6zcnqvy2k=""><div class="route-view" b-p6zcnqvy2k=""><!--!--><!--!--><h1 style="display:none" tabindex="-1">中二病也要寫程式 - Go Struct</h1><!--!--><!--!--><h3><b>Struct 介紹</b></h3><!--!--><p>在 Golang 建立 Struct 方式如下:</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        firstName <span class="hljs-type">string</span>
+    }
+
+    foo := <span class="hljs-keyword">struct</span> {
+      Hello <span class="hljs-type">string</span>
+    }{
+      Hello: <span class="hljs-string">"World"</span>,
+    }
+</code></pre><!--!--><p>三種宣告 Person struct 的方式:<br>第二種和第三種寫法是一樣的</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">var</span> user1 *Person       <span class="hljs-comment">// nil</span>
+    user2 := &amp;Person{}      <span class="hljs-comment">// {}，user2.firstName 會是 ""</span>
+    user3 := <span class="hljs-built_in">new</span>(Person)    <span class="hljs-comment">// {}，user3.firstName 會是 ""</span>
+</code></pre><br><!--!--><h3><b>定義與使用基本的 struct</b></h3><!--!--><p>建立一個 person 型別，它本質上是 struct：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// STEP 1：建立一個 person 型別，它本質上是 struct</span>
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        firstName <span class="hljs-type">string</span>
+        lastName  <span class="hljs-type">string</span>
+    }
+
+    <span class="hljs-comment">// 等同於</span>
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+      firstName, lastName <span class="hljs-type">string</span>
+    }
+</code></pre><!--!--><p>有幾種不同的方式可以根據 struct 來建立變數的：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-comment">// 方法一：根據資料輸入的順序決定誰是 firstName 和 lastName</span>
+      alex := Person{<span class="hljs-string">"Alex"</span>, <span class="hljs-string">"Anderson"</span>}
+
+      <span class="hljs-comment">// 直接取得 struct 的 pointer</span>
+      alex := &amp;Person{<span class="hljs-string">"Alex"</span>, <span class="hljs-string">"Anderson"</span>}
+
+        <span class="hljs-comment">// 方法二（建議）</span>
+        alex := Person{
+            firstName: <span class="hljs-string">"Alex"</span>,
+            lastName:  <span class="hljs-string">"Anderson"</span>,
+        }
+
+      <span class="hljs-comment">// 方法三：先宣告再賦值</span>
+      <span class="hljs-keyword">var</span> alex Person
+        alex.firstName = <span class="hljs-string">"Alex"</span>
+        alex.lastName = <span class="hljs-string">"Anderson"</span>
+    }
+</code></pre><!--!--><p>輸出建立好的 struct：</p><!--!--><pre><code class="go hljs language-go">
+    fmt.Printf(<span class="hljs-string">"%v+"</span>, alex)   <span class="hljs-comment">// {firstName:Alex lastName:Anderson}</span>
+    fmt.Println(alex)         <span class="hljs-comment">// {Alex Anderson}</span>
+</code></pre><br><!--!--><h3><b>定義匿名的 struct（anonymous struct）</b></h3><!--!--><p>也可以不先宣告 struct 直接建立個 struct：</p><!--!--><pre><code class="go hljs language-go">
+    foo := <span class="hljs-keyword">struct</span> {
+        Hello <span class="hljs-type">string</span>
+    }{
+        Hello: <span class="hljs-string">"World"</span>,
+    }
+</code></pre><br><!--!--><h3><b>當 pointer 指向 struct 時</b></h3><!--!--><p>當 pointer 指向 struct 時，可以直接使用這個 pointer 來對該 struct 進行設值和取值。在 golang 中可以直接使用 pointer 來修改 struct 中的欄位。<br>一般來說，若想要透過 struct pointer（&amp;v）來修改該 struct 中的屬性，需要先解出其值（*p）後使用 (*p).X = 10，<br>但這樣做太麻煩了，因此在 golang 中允許開發者直接使用 p.X 的方式來修改：<br></p><!--!--><pre><code class="go hljs language-go">
+   <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        name <span class="hljs-type">string</span>
+        age  <span class="hljs-type">int32</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        p := &amp;Person{
+            name: <span class="hljs-string">"Aaron"</span>,
+        }
+
+      <span class="hljs-comment">// golang 中允許開發者直接使用 `p.age` 的方式來設值與取值</span>
+        p.age = <span class="hljs-number">10</span>  <span class="hljs-comment">// 原本應該要寫 (*p).X = 10</span>
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, p) <span class="hljs-comment">// {name:Aaron age:10}</span>
+    }
+</code></pre><!--!--><p>另外，使用 struct pointer 時才可以修改到原本的物件，否則會複製一個新的：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        r1 := rectangle{<span class="hljs-string">"Green"</span>}
+
+        <span class="hljs-comment">// 複製新的，指稱到不同位置</span>
+        r2 := r1
+        r2.color = <span class="hljs-string">"Pink"</span>
+        fmt.Println(r2) <span class="hljs-comment">// Pink</span>
+        fmt.Println(r1) <span class="hljs-comment">// Green</span>
+
+        <span class="hljs-comment">// 指稱到相同位置</span>
+        r3 := &amp;r1
+        r3.color = <span class="hljs-string">"Red"</span>
+        fmt.Println(r3) <span class="hljs-comment">// Red</span>
+        fmt.Println(r1) <span class="hljs-comment">// Red</span>
+    }
+</code></pre><br><!--!--><h3><b>在 struct 內關聯另一個 struct（nested struct）</b></h3><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// STEP 1：定義外層 struct</span>
+    <span class="hljs-keyword">type</span> person <span class="hljs-keyword">struct</span> {
+        firstName <span class="hljs-type">string</span>
+        lastName  <span class="hljs-type">string</span>
+        contact   contactInfo
+    }
+
+    <span class="hljs-comment">// STEP 2：定義內層 struct</span>
+    <span class="hljs-keyword">type</span> contactInfo <span class="hljs-keyword">struct</span> {
+        email   <span class="hljs-type">string</span>
+        zipCode <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-comment">// STEP 3：建立變數</span>
+        jim := person{
+            firstName: <span class="hljs-string">"Jim"</span>,
+            lastName:  <span class="hljs-string">"Party"</span>,
+            contact: contactInfo{
+                email:   <span class="hljs-string">"jim@gmail.com"</span>,
+                zipCode: <span class="hljs-number">94000</span>,
+            },
+        }
+
+        alex := person{
+            firstName: <span class="hljs-string">"Alex"</span>,
+            lastName:  <span class="hljs-string">"Anderson"</span>,
+        }
+
+        <span class="hljs-comment">// STEP 4：印出變數</span>
+        fmt.Printf(<span class="hljs-string">"%+v\n"</span>, jim) <span class="hljs-comment">// {firstName:Jim lastName:Party contact:{email:jim@gmail.com zipCode:94000}}</span>
+        fmt.Println(jim)         <span class="hljs-comment">// {Jim Party {jim@gmail.com 94000}}</span>
+
+        fmt.Printf(<span class="hljs-string">"%+v\n"</span>, alex) <span class="hljs-comment">// {firstName:Alex lastName:Anderson contact:{email: zipCode:0}}</span>
+        fmt.Println(alex)         <span class="hljs-comment">// {Alex Anderson { 0}}</span>
+    }
+</code></pre><br><!--!--><h3><b>Struct field Tag(meta-data)</b></h3><!--!--><p>struct field tag 會在 struct 的 value 後面使用 backtick 來表示，例如 json:"name"：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+        Name          <span class="hljs-type">string</span>    <span class="hljs-string">`json:"name"`</span>
+        Password      <span class="hljs-type">string</span>    <span class="hljs-string">`json:"-"`</span>
+        PreferredFish []<span class="hljs-type">string</span>  <span class="hljs-string">`json:"preferredFish,omitempty"`</span>
+        CreatedAt     time.Time <span class="hljs-string">`json:"createdAt"`</span>
+    }
+</code></pre><!--!--><p>在 field tag 中還能帶入其他關鍵字，舉例來說：<br><br>omitempty：指的是該欄位沒值的話，就不要顯示欄位名稱<br>-：表示忽略掉該欄位，Marshal 時該欄位不會出現在 JSON 中，Unmarshal 時該欄位也不會被處理<br></p><!--!--><h3><b>Anonymous fields</b></h3><!--!--><p>在 struct 中不一定要替欄位建立名稱，而是可以直接使用 data types，而 Go 會使用這個 data type 當作欄位名稱：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> AnonymousField <span class="hljs-keyword">struct</span> {
+        <span class="hljs-type">string</span> <span class="hljs-comment">// 相似於 string string</span>
+        <span class="hljs-type">bool</span>   <span class="hljs-comment">// 相似於 bool bool</span>
+        <span class="hljs-type">int</span>    <span class="hljs-comment">// 相似於 int int</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        anonymousField := AnonymousField{
+            <span class="hljs-string">"person"</span>, <span class="hljs-literal">true</span>, <span class="hljs-number">30</span>,
+        }
+
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, anonymousField)  <span class="hljs-comment">// {string:person bool:true int:30}</span>
+    }
+</code></pre><br><!--!--><h3><b>Function Fields</b></h3><!--!--><p>struct 中的 field 也可以是 function</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> GetDisplayNameType <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(<span class="hljs-type">string</span>, <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">string</span>
+
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        FirstName, LastName <span class="hljs-type">string</span>
+        GetDisplayName      GetDisplayNameType
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        p := Person{
+            FirstName: <span class="hljs-string">"Aaron"</span>,
+            LastName:  <span class="hljs-string">"Chen"</span>,
+            GetDisplayName: <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(firstName, lastName <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">string</span> {
+
+                <span class="hljs-keyword">return</span> firstName + <span class="hljs-string">" "</span> + lastName
+            },
+        }
+
+        displayName := p.GetDisplayName(p.FirstName, p.LastName)
+        fmt.Println(displayName) <span class="hljs-comment">// Aaron Chen</span>
+    }
+</code></pre><br><!--!--><h3><b>定義 Promoted fields 的 struct</b></h3><!--!--><p>在 Golang 中 struct 的 fields name 可以省略，沒有 field name 的 name 被稱作 anonymous 或 embedded。在這種情況下，會直接使用 「Type 的名稱」來當作 field name：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        name <span class="hljs-type">string</span>
+        age  <span class="hljs-type">int32</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span></span> IsAdult() <span class="hljs-type">bool</span> {
+        <span class="hljs-keyword">return</span> p.age &gt;= <span class="hljs-number">18</span>
+    }
+
+    <span class="hljs-keyword">type</span> Employee <span class="hljs-keyword">struct</span> {
+        position <span class="hljs-type">string</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(e Employee)</span></span> IsManager() <span class="hljs-type">bool</span> {
+        <span class="hljs-keyword">return</span> e.position == <span class="hljs-string">"manager"</span>
+    }
+
+    <span class="hljs-keyword">type</span> Record <span class="hljs-keyword">struct</span> {
+        Person
+        Employee
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, record)
+    }
+</code></pre><!--!--><p>如果 nested anonymous struct 中的欄位和其 parent struct 的欄位名稱有衝突時，則該欄位不會被 promoted。</p><!--!--><h3><b>在 Promoted fields 中設值</b></h3><!--!--><p>對於 Promoted fields 來說，可以直接使用 . 來設值：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// 正確：可以直接使用 . 來對 promoted fields 設值</span>
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        record := Record{}
+        record.name = <span class="hljs-string">"record"</span>
+        record.age = <span class="hljs-number">29</span>
+        record.position = <span class="hljs-string">"software engineer"</span>
+
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, record)
+    }
+</code></pre><!--!--><p>對於 anonymous (embedded) fields 的欄位（field）或方法（method）稱作 prompted，它們就像一般的欄位一樣，但是不能跳過 Type 的名稱直接用 struct literals 的方式來賦值：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// 錯誤用法：不能在未明確定義 promoted fields 名稱的情況下，使用 struct literals 設值</span>
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        record := Record{
+            name:     <span class="hljs-string">"record"</span>,
+            age:      <span class="hljs-number">29</span>,
+            position: <span class="hljs-string">"software engineer"</span>,
+        }
+
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, record)
+    }
+</code></pre><!--!--><p>如此會出現錯誤訊息：</p><!--!--><pre><code class="go hljs language-go">
+    cannot use promoted field Person.name in <span class="hljs-keyword">struct</span> literal of <span class="hljs-keyword">type</span> Record
+    cannot use promoted field Person.age in <span class="hljs-keyword">struct</span> literal of <span class="hljs-keyword">type</span> Record
+    cannot use promoted field Employee.position in <span class="hljs-keyword">struct</span> literal of <span class="hljs-keyword">type</span> Record
+</code></pre><!--!--><p>但如果你是明確的定義 embedded 的結構的話，是可以的：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// 正確：明確定義要設值的 promoted fields 名稱為何</span>
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        record := Record{
+            Person: Person{
+                name: <span class="hljs-string">"record"</span>,
+                age:  <span class="hljs-number">29</span>,
+            },
+            Employee: Employee{
+                position: <span class="hljs-string">"software engineer"</span>,
+            },
+        }
+
+        fmt.Printf(<span class="hljs-string">"%+v"</span>, record)
+    }
+</code></pre><br><!--!--><h3><b>在 Promoted fields 中取值</b></h3><!--!--><p>不論有沒有使用明確的 promoted fields 名稱，都可以取值：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        record := Record{
+            Person: Person{
+                name: <span class="hljs-string">"record"</span>,
+                age:  <span class="hljs-number">29</span>,
+            },
+            Employee: Employee{
+                position: <span class="hljs-string">"software engineer"</span>,
+            },
+        }
+
+      <span class="hljs-comment">// 不論有沒有使用明確的 promoted fields 名稱，都可以取值</span>
+        fmt.Println(<span class="hljs-string">"name"</span>, record.name)             <span class="hljs-comment">// 29</span>
+        fmt.Println(<span class="hljs-string">"Person.age"</span>, record.Person.age) <span class="hljs-comment">// 29</span>
+
+        fmt.Println(<span class="hljs-string">"position"</span>, record.position)                   <span class="hljs-comment">// software engineer</span>
+        fmt.Println(<span class="hljs-string">"Employee.position"</span>, record.Employee.position) <span class="hljs-comment">// software engineer</span>
+    }
+</code></pre><br><!--!--><h3><b>範例程式碼</b></h3><!--!--><p>Person 有 Name 且可以 Introduce，而 Saiyan 是 Person，因此它也有 Name 且可以 Introduce：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// STEP 1：建立 Person struct 與其 Method</span>
+    <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        Name <span class="hljs-type">string</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p *Person)</span></span> Introduce() {
+        fmt.Printf(<span class="hljs-string">"Hi, I'm %s\n"</span>, p.Name)
+    }
+
+    <span class="hljs-comment">// STEP 2：建立 Saiyan struct，並將 Person embed 在內</span>
+    <span class="hljs-comment">// 意思是 Saiyan 是 Person，而不是 Saiyan「有一個」Person</span>
+    <span class="hljs-keyword">type</span> Saiyan <span class="hljs-keyword">struct</span> {
+        *Person
+        Power <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-comment">// STEP 3：建立 goku</span>
+        goku := &amp;Saiyan{
+            Person: &amp;Person{<span class="hljs-string">"Goku"</span>},
+            Power:  <span class="hljs-number">9001</span>,
+        }
+
+        <span class="hljs-comment">// STEP 4：可以直接使用 goku.Name，也可以使用 goku.Person.Name</span>
+        fmt.Println(goku.Name)        <span class="hljs-comment">// Goku</span>
+        fmt.Println(goku.Person.Name) <span class="hljs-comment">// Goku</span>
+
+        <span class="hljs-comment">// STEP 5：方法在使用時也一樣</span>
+        goku.Introduce()        <span class="hljs-comment">// Hi, I'm Goku</span>
+        goku.Person.Introduce() <span class="hljs-comment">// Hi, I'm Goku</span>
+    }
+</code></pre><br><!--!--><h3><b>Interface Fields (Nested interface)</b></h3><!--!--><p>struct 中的欄位也可以是 interface，以 Employee 這個 struct 來說，其中的 salary 欄位其型別是 Salaried 這個 interface，也就是是說 salary 這個欄位的值，一定要有實作出 Salaried 的方法，如此 salary 才會符合該 interface 的 type：<br>● struct 中的 { salary Salaried } 表示 salary 要符合 Salaried interface type ● 要符合該 interface type，表示 salary 要實作 Salaried interface 中所定義的 method signatures ● 在定義 ross 變數時，因為 Salary 這個 struct 已經實作了 Salaried，因此可以放到 salary 這個欄位中</p><!--!--><pre><code class="go hljs language-go">
+   <span class="hljs-keyword">type</span> Salaried <span class="hljs-keyword">interface</span> {
+        getSalary() <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-keyword">type</span> Salary <span class="hljs-keyword">struct</span> {
+        basic, insurance, allowance <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s Salary)</span></span> getSalary() <span class="hljs-type">int</span> {
+        <span class="hljs-keyword">return</span> s.basic + s.insurance + s.allowance
+    }
+
+    <span class="hljs-keyword">type</span> Employee <span class="hljs-keyword">struct</span> {
+        firstName, lastName <span class="hljs-type">string</span>
+        salary              Salaried <span class="hljs-comment">// 只要 salary 實作了 Salaried，就可以 Salaried interface type</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        ross := Employee{
+            firstName: <span class="hljs-string">"Ross"</span>,
+            lastName:  <span class="hljs-string">"Geller"</span>,
+        <span class="hljs-comment">// 因為 Salary struct 已經實作了 Salaried，因此可以當作 salary 的欄位值</span>
+            salary: Salary{
+                <span class="hljs-number">1100</span>, <span class="hljs-number">50</span>, <span class="hljs-number">50</span>,
+            },
+        }
+
+        fmt.Println(<span class="hljs-string">"Ross's salary is"</span>, ross.salary.getSalary())
+    }
+</code></pre><br><!--!--><h3><b>anonymously nested interface</b></h3><!--!--><p>同樣的，當該 struct 的欄位沒有填寫時（anonymous fields），interface 中所定義的方法也可以被 promoted： ● 在定義 Employee struct 時使用了 Salaried 作為 anonymous field ● 在對 Employee 時，因為 Salary struct 有實作 Salaried，因此可以當作 Employee struct 中 Salaried 的值 ● 由於 promoted 這作用，可以直接使用 ross.getSalary() 方法，而不需要使用 ross.Salaried.getSalary()</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-keyword">type</span> Salaried <span class="hljs-keyword">interface</span> {
+        getSalary() <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-comment">// Salary 實作了 getSalary() 的方法，因此可以算是 Salaried type（polymorphism）</span>
+    <span class="hljs-keyword">type</span> Salary <span class="hljs-keyword">struct</span> {
+        basic, insurance, allowance <span class="hljs-type">int</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s Salary)</span></span> getSalary() <span class="hljs-type">int</span> {
+        <span class="hljs-keyword">return</span> s.basic + s.insurance + s.allowance
+    }
+
+    <span class="hljs-comment">//</span>
+    <span class="hljs-keyword">type</span> Employee <span class="hljs-keyword">struct</span> {
+        firstName, lastName <span class="hljs-type">string</span>
+        Salaried
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        ross := Employee{
+            firstName: <span class="hljs-string">"Ross"</span>,
+            lastName:  <span class="hljs-string">"Geller"</span>,
+            <span class="hljs-comment">// 因為 Salary 實作了 Salaried，因此可以作為 Salaried 的欄位值</span>
+            Salaried: Salary{
+                <span class="hljs-number">1000</span>, <span class="hljs-number">50</span>, <span class="hljs-number">50</span>,
+            },
+        }
+
+        <span class="hljs-comment">// 由於 method 會被 promoted，因此可以直接呼叫 ross.getSalary() 的方法</span>
+        <span class="hljs-comment">// 而不需要使用 ross.Salaried.getSalary()</span>
+        fmt.Println(<span class="hljs-string">"Ross's salary is"</span>, ross.getSalary())
+    }
+</code></pre><br><!--!--><h3><b>匯出的欄位（Exported fields）</b></h3><!--!--><p>如同 package 中的變數一樣，struct 中的欄位只有在欄位名稱以大寫命名時才會 export 出去，其他 package 中才能取用得到：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// ./car/car.go</span>
+    <span class="hljs-keyword">package</span> car
+
+    <span class="hljs-keyword">type</span> Car <span class="hljs-keyword">struct</span> {
+        Name  <span class="hljs-type">string</span>
+        price <span class="hljs-type">float32</span>
+    }
+</code></pre><!--!--><p>因為 car package 中的 Car struct 中的 price 並沒有 export 出來，因此在 main package 中不能使用：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-comment">// ./main.go</span>
+    <span class="hljs-keyword">package</span> main
+    <span class="hljs-keyword">import</span> <span class="hljs-string">"sandbox/go-sandbox/car"</span>
+
+    <span class="hljs-comment">// 錯誤發生！price 並沒有 export 出來被使用</span>
+    <span class="hljs-comment">// unknown field 'Price' in struct literal of type Car (but does have price)</span>
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        c := car.Car{
+            Name:  <span class="hljs-string">"Toyota"</span>,
+            price: <span class="hljs-number">1000</span>,
+        }
+
+        fmt.Println(c)
+    }
+</code></pre><!--!--><p>如果想要使用 car package 中的 Car Type 時，主要沒有想要對 unexported field 做事，則不會報錯，在沒有 exported 出來的 fields 則會取得 zero value：</p><!--!--><pre><code class="go hljs language-go">
+    <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        c := car.Car{
+            Name: <span class="hljs-string">"Toyota"</span>,
+        }
+
+        fmt.Println(c)
+    }
+</code></pre><br><!--!--><h3><b>struct 的比較（Struct comparison）</b></h3><!--!--><p>當兩個 struct 的 type 和 field value 都相同時，兩個 struct 可以被視為相同：</p><!--!--><pre><code class="go hljs language-go">
+   <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        p := Person{
+            FirstName: <span class="hljs-string">"Aaron"</span>,
+            LastName:  <span class="hljs-string">"Chen"</span>,
+        }
+
+        a := Person{
+            FirstName: <span class="hljs-string">"Aaron"</span>,
+            LastName:  <span class="hljs-string">"Chen"</span>,
+        }
+
+        fmt.Println(p == a)  <span class="hljs-comment">// true</span>
+    }
+</code></pre><!--!--><p>但若在 struct 中有 field 的 type 是無法比較的話（例如，map），那麼這兩個 struct 將無法進行比較：</p><!--!--><pre><code class="go hljs language-go">
+   <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
+        FirstName, LastName <span class="hljs-type">string</span>
+        leaves              <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">int</span>
+    }
+</code></pre><!--!--><p>會跳出錯誤訊息：<br>invalid operation: p == a (struct containing map[string]int cannot be compared)</p><!--!--><h3><b>辨認 Struct Type 的名稱</b></h3><!--!--><p>使用 reflect.TypeOf 和 reflect.ValueOf().Kind() 可以用來判斷該 struct 的 struct type 名稱，以及變數的實際 type：</p><!--!--><pre><code class="go hljs language-go">
+   <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+        u := User{
+            Name:     <span class="hljs-string">"Sammy the Shark"</span>,
+            Password: <span class="hljs-string">"fisharegreat"</span>,
+        }
+
+        fmt.Println(reflect.TypeOf(u))         <span class="hljs-comment">// main.User</span>
+        fmt.Println(reflect.ValueOf(u).Kind()) <span class="hljs-comment">// struct</span>
+
+        up := &amp;User{
+            Name:      <span class="hljs-string">"Sammy the Shark"</span>,
+            Password:  <span class="hljs-string">"fisharegreat"</span>,
+            CreatedAt: time.Now(),
+        }
+
+        fmt.Println(reflect.TypeOf(up))         <span class="hljs-comment">// *main.User</span>
+        fmt.Println(reflect.ValueOf(up).Kind()) <span class="hljs-comment">// ptr</span>
+    }
+</code></pre><!--!--><div class="ref">參考 :<a href="https://pjchender.dev/golang/structs/#interface-fields-nested-interface">https://pjchender.dev/golang/structs/#interface-fields-nested-interface</a></div></div></article><!--!--><!--!--><footer class="site-footer" b-p6zcnqvy2k=""><span b-p6zcnqvy2k="">中二病也要寫程式</span> <span b-p6zcnqvy2k="">持續學習，持續創作 <span class="footer-spark" b-p6zcnqvy2k="">✳</span></span></footer></div></main></div><!--!--><!--!--></div><div id="blazor-error-ui">An unhandled error has occurred. <a href="" class="reload">Reload</a> <a class="dismiss">🗙</a></div><script src="_framework/blazor.webassembly.js"></script><script src="_content/MudBlazor/MudBlazor.min.js"></script><script src="js/jquery-3.6.4.min.js"></script><script src="js/highlight.min.js"></script><script src="js/javascript.js"></script></body></html>
