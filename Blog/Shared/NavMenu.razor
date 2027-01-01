@@ -7,26 +7,6 @@
 
 <nav>
     <MudNavMenu Class="navlist">
-        <MudNavGroup Title="Go" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./goenv")'>開發環境建置</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gomod")'>go mod 介紹</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./go1")'>通道 Channel</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gostruct")'>Struct</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gocsrf")'>CSRF - Cross-Site Request Forgery（跨站請求偽造）</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gosyncme")'>同步 MySql ElasticSearch</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gogin")'>[Gin]</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gorouter")'>[Gin] Router</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gogorm")'>[Gin] GORM</MudNavLink>
-        </MudNavGroup>
-        <MudNavGroup Title="C#" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./csharp1")'>C#基礎 - new vs overrvide</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./csharp2")'>ASP.NET Core Web API 訊息處理器</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./csharp3")'>多國語系</MudNavLink>
-            <MudNavGroup Title="Blazor" Expanded="true" Icon="@Icons.Filled.Storage">
-                <MudNavLink OnClick='() => toggle("./blazor1")'>StateHasChanged</MudNavLink>
-                <MudNavLink OnClick='() => toggle("./blazor2")'>Service Lifetime</MudNavLink>
-            </MudNavGroup>
-        </MudNavGroup>
         <MudNavGroup Title="JavaScript" Expanded="true" Icon="@Icons.Filled.Storage">
             <MudNavLink OnClick='() => toggle("./javascript1")'>Promise 簡介</MudNavLink>
             <MudNavLink OnClick='() => toggle("./javascript2")'>使用 Promise 達到同步等待js資源載入</MudNavLink>
@@ -59,7 +39,7 @@
                 <MudNavLink OnClick='() => toggle("./nuxt3tailwindcss")'>Nuxt3 use TailwindCss</MudNavLink>
             </MudNavGroup>
         </MudNavGroup>
-        <MudNavGroup Title="Css" Expanded="true" Icon="@Icons.Filled.Storage">
+        <MudNavGroup Title="CSS" Expanded="true" Icon="@Icons.Filled.Storage">
             <MudNavLink OnClick='() => toggle("./css1")'>EM 與 REM 的差異</MudNavLink>
             <MudNavLink OnClick='() => toggle("./css2")'>VH、VW、VMIN、VMAX</MudNavLink>
             <MudNavLink OnClick='() => toggle("./css3")'>Display Flex</MudNavLink>
@@ -67,16 +47,36 @@
             <MudNavLink OnClick='() => toggle("./cssRatio")'>實現固定寬高比</MudNavLink>
             <MudNavLink OnClick='() => toggle("./cssanim")'>[pkg] Animate.css</MudNavLink>
         </MudNavGroup>
+        <MudNavGroup Title="Blazor" Expanded="false" Icon="@Icons.Filled.Storage">
+            <MudNavLink OnClick='() => toggle("./blazor1")'>StateHasChanged</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./blazor2")'>Service Lifetime</MudNavLink>
+        </MudNavGroup>
+        <MudNavGroup Title="Flutter" Expanded="false" Icon="@Icons.Filled.Storage">
+            <MudNavLink OnClick='() => toggle("./flutterenv")'>環境建置</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./flutter1")'>編譯錯誤 : missing an input or output annotation</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./flutter2")'>什麼是 Bloc Design Pattern</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./flutter3")'>MaterialApp</MudNavLink>
+        </MudNavGroup>
+        <MudNavGroup Title="Go" Expanded="true" Icon="@Icons.Filled.Storage">
+            <MudNavLink OnClick='() => toggle("./goenv")'>開發環境建置</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gomod")'>go mod 介紹</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./go1")'>通道 Channel</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gostruct")'>Struct</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gocsrf")'>CSRF - Cross-Site Request Forgery（跨站請求偽造）</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gosyncme")'>同步 MySql ElasticSearch</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gogin")'>[Gin]</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gorouter")'>[Gin] Router</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./gogorm")'>[Gin] GORM</MudNavLink>
+        </MudNavGroup>
+        <MudNavGroup Title="C#" Expanded="true" Icon="@Icons.Filled.Storage">
+            <MudNavLink OnClick='() => toggle("./csharp1")'>C#基礎 - new vs overrvide</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./csharp2")'>ASP.NET Core Web API 訊息處理器</MudNavLink>
+            <MudNavLink OnClick='() => toggle("./csharp3")'>多國語系</MudNavLink>
+        </MudNavGroup>
         <MudNavGroup Title="Dart" Expanded="true" Icon="@Icons.Filled.Storage">
             <MudNavLink OnClick='() => toggle("./dart1")'>Dart基礎 - 初入 Dart</MudNavLink>
             <MudNavLink OnClick='() => toggle("./dart2")'>Dart基礎 - 建構式</MudNavLink>
             <MudNavLink OnClick='() => toggle("./dart3")'>Dart基礎 - @@immutable</MudNavLink>
-            <MudNavGroup Title="Flutter" Expanded="false" Icon="@Icons.Filled.Storage">
-                <MudNavLink OnClick='() => toggle("./flutterenv")'>環境建置</MudNavLink>
-                <MudNavLink OnClick='() => toggle("./flutter1")'>編譯錯誤 : missing an input or output annotation</MudNavLink>
-                <MudNavLink OnClick='() => toggle("./flutter2")'>什麼是 Bloc Design Pattern</MudNavLink>
-                <MudNavLink OnClick='() => toggle("./flutter3")'>MaterialApp</MudNavLink>
-            </MudNavGroup>
         </MudNavGroup>
         <MudNavGroup Title="Web Deploy" Expanded="true" Icon="@Icons.Filled.Storage">
             <MudNavLink OnClick='() => toggle("./githubpage")'>Blazor WebAssembly 使用 Github Pages 進行部屬</MudNavLink>
