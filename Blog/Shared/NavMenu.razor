@@ -1,16 +1,12 @@
-﻿<header @onclick="() => toggle()">
-    <div class="top-row ps-3 navbar navbar-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="./">中二病也要寫程式</a>
-            @*<button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-            </button>*@
-        </div>
-    </div>
+<header class="sidebar-brand">
+    <a class="brand-link" href="./">
+        <span class="brand-mark">中</span>
+        <span class="brand-copy"><strong>中二病也要寫程式</strong><small>DEVELOPER JOURNAL</small></span>
+    </a>
 </header>
 
 <nav>
-    <MudNavMenu Class="navlist" Style="color: #fff; overflow-y:auto;  height: 95%;">
+    <MudNavMenu Class="navlist">
         <MudNavGroup Title="Go" Expanded="true" Icon="@Icons.Filled.Storage">
             <MudNavLink OnClick='() => toggle("./goenv")'>開發環境建置</MudNavLink>
             <MudNavLink OnClick='() => toggle("./gomod")'>go mod 介紹</MudNavLink>
@@ -93,6 +89,8 @@
 </nav>
 
 @*@code {
+    [Parameter] public EventCallback OnNavigate { get; set; }
+
     private bool collapseNavMenu = true;
 
     private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
@@ -104,13 +102,15 @@
 }*@
 
 @code {
-    public async void toggle(string url = "")
+    [Parameter] public EventCallback OnNavigate { get; set; }
+
+    public async Task toggle(string url = "")
     {
         if (!String.IsNullOrEmpty(url))
         {
             Nav.NavigateTo(url);
         }
 
-        await JSRT.InvokeVoidAsync("navToggle");
+        await OnNavigate.InvokeAsync();
     }
 }

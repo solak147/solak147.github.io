@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 
 <PageTitle>@seo.pageTitle</PageTitle>
 <HeadContent>
@@ -10,21 +10,29 @@
     <meta name="twitter:description" content="@seo.metaDescription" />
 </HeadContent>
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+<div class="page-shell">
+    <button class="mobile-menu-button" type="button" aria-label="開啟導覽選單" aria-expanded="@isMenuOpen" @onclick="ToggleMenu">
+        <span></span><span></span>
+    </button>
+    <button class="sidebar-backdrop @(isMenuOpen ? "is-visible" : "")" type="button" aria-label="關閉導覽選單" @onclick="CloseMenu"></button>
 
-    <main>
-        <article class="content px-4">
-            <div @onclick="toggle" class="close"></div>
+    <aside class="sidebar @(isMenuOpen ? "is-open" : "")" aria-label="文章分類導覽">
+        <NavMenu OnNavigate="CloseMenu" />
+    </aside>
 
-            <div>
+    <main class="main-panel">
+        <div class="reading-column">
+            <div class="content-kicker"><span class="kicker-line"></span> NOTES ON BUILDING THINGS</div>
+            <article class="content">
                 <CascadingValue Value="@seo" Name="seo">
                     @Body
                 </CascadingValue>
-            </div>
-        </article>
+            </article>
+            <footer class="site-footer">
+                <span>中二病也要寫程式</span>
+                <span>持續學習，持續創作 <span class="footer-spark">✳</span></span>
+            </footer>
+        </div>
     </main>
 </div>
 
@@ -34,23 +42,19 @@
         public string pageTitle = "";
         public string metaTitle = "";
         public string metaDescription = "";
-
         public bool isDrawCode = true;
     }
 
     public Seo seo = new();
+    private bool isMenuOpen;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
-    {  
+    {
         if (seo.isDrawCode)
-        {
             await JSRT.InvokeVoidAsync("drawCode");
-        }
         await base.OnAfterRenderAsync(firstRender);
     }
 
-    public async void toggle()
-    {
-        await JSRT.InvokeVoidAsync("navToggle");
-    }
+    private void ToggleMenu() => isMenuOpen = !isMenuOpen;
+    private void CloseMenu() => isMenuOpen = false;
 }

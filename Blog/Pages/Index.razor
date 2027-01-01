@@ -1,31 +1,31 @@
 ﻿@page "/"
 @inherits Blog.Base.Base
 
-<h1><b>簡介</b></h1>
-<br />
-
-<img src="images/index_1.jpg" alt="gcpdocker_2" class="indexbanner imgfmt">
-<br />
-<p>
-    <b>
-        我是一個全端工程師，在此會記錄我學習中碰到的各種問題<br />
-        包括 網頁、手機、前後端、架站環境部屬...等等<br />
-        讓我們一同學習 ~ 一同進步~
-        <br />
-        <span style="float:right">最後更新日期 : 2024-02-01</span>
-    </b>
-</p>
+<div class="home-intro">
+    <div class="home-eyebrow"><span class="eyebrow-dot"></span> HELLO, I’M A DEVELOPER</div>
+    <h1>簡介</h1>
+    <figure class="home-visual">
+        <img src="images/index_1.jpg" alt="程式開發與學習筆記" class="indexbanner imgfmt">
+        <figcaption><span>LEARNING IN PUBLIC</span><span>EST. 2020 — ALWAYS IN PROGRESS</span></figcaption>
+    </figure>
+    <div class="home-copy">
+        <p class="home-lead">把遇到的問題寫下來，<br class="desktop-break" />讓下一次探索走得更遠。</p>
+        <p>我是一位全端工程師，這裡收藏開發途中遇見的問題、解法與新發現。從網頁與行動應用，到前後端架構、雲端部署，希望這些筆記能陪你一起學習、一起進步。</p>
+        <div class="topic-chips" aria-label="文章主題">
+            <span>Web</span><span>Backend</span><span>Cloud</span><span>Mobile</span>
+        </div>
+    </div>
+    <div class="home-meta"><span><i></i> 個人技術筆記</span><span>最後更新 · 2024.02.01</span></div>
+</div>
 
 @code {
     public override async Task SetParametersAsync(ParameterView parameters)
     {
         parameters.SetParameterProperties(this);
 
-        seo.pageTitle = "中二病也要寫程式 - Blog";
-        seo.metaTitle = "中二病也要寫程式 - Blog";
-        seo.metaDescription = @"中二病也要寫程式 - Blog | 分享前後端程式學習經驗，程式語言教學 Program teaching : C#、Go、Dart、JavaScript、CSS
-            流行框架 Framework : Vue + Nuxt、ASP.NET Core MVC、Blazor、Flutter
-            環境部屬 Environment deployment : Docker、GCP、GitHub Pages";
+        seo.pageTitle = "中二病也要寫程式 — 開發者筆記";
+        seo.metaTitle = "中二病也要寫程式 — 全端開發與技術筆記";
+        seo.metaDescription = @"分享前後端程式學習經驗，涵蓋 C#、Go、Dart、JavaScript、CSS、Vue、Nuxt、Blazor、Flutter、Docker、GCP 與 GitHub Pages。";
 
         await base.SetParametersAsync(ParameterView.Empty);
     }
