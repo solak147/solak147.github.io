@@ -1,0 +1,31 @@
+@page "/vue3-5"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 05：生命週期與 DOM Refs</h1>
+<h2><b>05｜生命週期與 DOM Refs</b></h2>
+<p>元件從建立、掛載、更新到卸載會經過生命週期。Composition API 以函式註冊需要的階段；一般資料準備可直接放在 setup，不必再找 Options API 的 created。</p>
+<h3>常用生命週期</h3>
+<ul><li><code>onMounted</code>：DOM 已掛載，適合啟動需操作 DOM 的程式或第三方套件。</li><li><code>onUpdated</code>：元件因響應式資料更新後完成畫面更新。</li><li><code>onUnmounted</code>：清除計時器、事件監聽與外部訂閱。</li></ul>
+<pre><code class="javascript">import { onMounted, onUnmounted } from 'vue'
+
+let timer
+onMounted(() =&gt; {
+  timer = window.setInterval(() =&gt; console.log('tick'), 1000)
+})
+onUnmounted(() =&gt; {
+  window.clearInterval(timer)
+})</code></pre>
+<p>生命週期函式要在 setup 執行期間同步呼叫，Vue 才能將它連到目前元件。</p>
+<h3>Template Ref 取得 DOM</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { onMounted, useTemplateRef } from 'vue'
+
+const input = useTemplateRef('searchInput')
+onMounted(() =&gt; input.value?.focus())
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;input ref="searchInput" aria-label="搜尋" /&gt;
+&lt;/template&gt;</code></pre>
+<p><code>useTemplateRef</code> 適用 Vue 3.5 以上。較早的 Vue 3 版本可用 <code>const input = ref(null)</code>，並在模板使用相同名稱的 <code>ref="input"</code>。DOM ref 只有掛載後才有值，條件渲染移除元素時也會回到 <code>null</code>。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 05：生命週期與 DOM Refs"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "掌握 Vue 3 onMounted、onUnmounted 與 template ref，正確處理 DOM 和資源清理。"; await base.SetParametersAsync(ParameterView.Empty); } }

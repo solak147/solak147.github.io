@@ -1,0 +1,46 @@
+@page "/vue3-9"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 09：API、Composable 與收尾</h1>
+<h2><b>09｜API、Composable 與收尾</b></h2>
+<p>瀏覽器內建 <code>fetch</code> 可呼叫 HTTP API，不一定要額外安裝 Axios。請求需要處理載入中、錯誤與空資料等狀態；<code>fetch</code> 遇到 HTTP 4xx/5xx 不會自動 reject，因此要檢查 <code>response.ok</code>。</p>
+<h3>在元件載入資料</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { onMounted, ref } from 'vue'
+
+const posts = ref([])
+const loading = ref(false)
+const error = ref('')
+
+async function loadPosts() {
+  loading.value = true
+  error.value = ''
+  try {
+    const response = await fetch('/api/posts')
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    posts.value = await response.json()
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : '讀取失敗'
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(loadPosts)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p v-if="loading"&gt;載入中…&lt;/p&gt;
+  &lt;p v-else-if="error" role="alert"&gt;{{ error }}&lt;/p&gt;
+  &lt;ul v-else&gt;
+    &lt;li v-for="post in posts" :key="post.id"&gt;{{ post.title }}&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button @@click="loadPosts" :disabled="loading"&gt;重新載入&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<p>實際專案需依 API 規格處理授權、回應格式與取消請求；不要把秘密金鑰放在前端程式碼。</p>
+<h3>抽成 Composable</h3>
+<p>當不同元件重複使用相同的狀態與邏輯，可建立以 <code>use</code> 開頭的 composable，例如 <code>usePosts()</code>。Composable 通常回傳 refs 與操作函式，讓畫面元件負責呈現，邏輯可獨立重用。</p>
+<h3>學習路線回顧</h3>
+<ol><li>模板用指令描述畫面。</li><li>ref/reactive 管理狀態，computed 推導資料，watch 執行副作用。</li><li>元件用 props/emits 建立明確的父子資料流。</li><li>Router 管理網址與頁面，Pinia 管理跨元件共享狀態。</li><li>API 請求處理載入、成功與錯誤，再視重複需求抽成 composable。</li></ol>
+<p>接下來可用這些概念完成小型待辦或文章瀏覽應用，再依需求加入測試、型別、驗證與部署設定。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 09：API、Composable 與收尾"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 fetch 載入 API 資料、呈現載入與錯誤狀態，並整理 Vue 3 composable 的用途。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -1,0 +1,33 @@
+@page "/vue3-3"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 03：響應式、Computed 與 Watch</h1>
+<h2><b>03｜響應式、Computed 與 Watch</b></h2>
+<p>響應式資料改變時，Vue 會追蹤依賴並更新使用該資料的畫面。Composition API 常用 <code>ref</code> 與 <code>reactive</code> 建立響應式狀態。</p>
+<h3>ref 與 reactive</h3>
+<pre><code class="javascript">import { reactive, ref } from 'vue'
+
+const count = ref(0)
+count.value++ // 在 JavaScript 中透過 .value 讀寫
+
+const user = reactive({ name: 'Mina', active: true })
+user.name = 'Kai'
+
+// 在模板中 ref 會自動解包：{{ count }}</code></pre>
+<p>簡單值或需要重新指派的資料通常用 <code>ref</code>；物件狀態可用 <code>reactive</code>。避免把 reactive 物件解構成普通變數，否則解構出的值可能失去響應性；需要解構時可看 <code>toRefs</code>。</p>
+<h3>Computed：衍生資料</h3>
+<pre><code class="javascript">import { computed, ref } from 'vue'
+
+const price = ref(120)
+const quantity = ref(2)
+const total = computed(() =&gt; price.value * quantity.value)</code></pre>
+<p><code>computed</code> 會依賴來源快取結果，來源改變才重新計算。適合篩選、總和、格式化等衍生值；不要在 computed 裡修改其他狀態。</p>
+<h3>Watch：回應變化</h3>
+<pre><code class="javascript">import { ref, watch } from 'vue'
+
+const keyword = ref('')
+watch(keyword, (newValue, oldValue) =&gt; {
+  console.log(`搜尋字詞由 ${oldValue} 變成 ${newValue}`)
+})</code></pre>
+<p><code>watch</code> 適合有副作用的工作，例如同步網址、延遲搜尋或呼叫 API。只要由既有狀態推導另一個值，優先用 computed。監看 reactive 物件的巢狀變化需留意 deep watch 的成本。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 03：響應式、Computed 與 Watch"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "理解 ref、reactive、computed 與 watch，掌握 Vue 3 響應式資料的基本選擇。"; await base.SetParametersAsync(ParameterView.Empty); } }

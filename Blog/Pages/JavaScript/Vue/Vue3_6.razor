@@ -1,0 +1,40 @@
+@page "/vue3-6"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 06：表單、列表與驗證</h1>
+<h2><b>06｜表單、列表與驗證</b></h2>
+<p><code>v-model</code> 將表單欄位與狀態同步。依欄位型別使用文字、勾選、單選或下拉選單；送出時仍要在程式中驗證資料。</p>
+<h3>表單綁定與送出</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { computed, ref } from 'vue'
+
+const name = ref('')
+const agreed = ref(false)
+const error = computed(() =&gt; name.value.trim() ? '' : '請輸入名稱')
+function submit() {
+  if (error.value || !agreed.value) return
+  console.log({ name: name.value.trim(), agreed: agreed.value })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @@submit.prevent="submit"&gt;
+    &lt;label&gt;名稱 &lt;input v-model.trim="name" /&gt;&lt;/label&gt;
+    &lt;p v-if="error" role="alert"&gt;{{ error }}&lt;/p&gt;
+    &lt;label&gt;&lt;input type="checkbox" v-model="agreed" /&gt; 我已確認&lt;/label&gt;
+    &lt;button :disabled="!name.trim() || !agreed"&gt;送出&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</code></pre>
+<p><code>.prevent</code> 阻止瀏覽器預設送出行為；<code>.trim</code> 自動移除文字前後空白。驗證錯誤應明確顯示並提供可理解的欄位標籤。</p>
+<h3>列表新增與刪除</h3>
+<pre><code class="javascript">import { ref } from 'vue'
+const tasks = ref([{ id: 1, text: '讀完本章' }])
+function removeTask(id) {
+  tasks.value = tasks.value.filter(task =&gt; task.id !== id)
+}</code></pre>
+<pre><code class="html">&lt;li v-for="task in tasks" :key="task.id"&gt;
+  {{ task.text }}
+  &lt;button @@click="removeTask(task.id)"&gt;刪除&lt;/button&gt;
+&lt;/li&gt;</code></pre>
+<p>資料項目使用穩定 ID 作為 key。把新增、刪除與驗證集中在有名稱的函式，模板就能專注描述畫面。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 06：表單、列表與驗證"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 v-model、表單修飾子、列表 key 與基本驗證完成 Vue 3 互動介面。"; await base.SetParametersAsync(ParameterView.Empty); } }

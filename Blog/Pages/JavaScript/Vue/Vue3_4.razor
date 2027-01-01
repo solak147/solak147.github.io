@@ -1,0 +1,35 @@
+@page "/vue3-4"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 04：元件、Props 與 Emits</h1>
+<h2><b>04｜元件、Props 與 Emits</b></h2>
+<p>元件將介面拆成可重用的小單位。父元件透過 props 傳入資料；子元件透過 emit 通知父元件事件與新值。資料流清楚時，元件更容易測試與維護。</p>
+<h3>子元件：接收 Props 並發出事件</h3>
+<p>建立 <code>components/CounterButton.vue</code>：</p>
+<pre><code class="html">&lt;script setup&gt;
+defineProps({
+  label: { type: String, required: true }
+})
+const emit = defineEmits(['increment'])
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @@click="emit('increment', 1)"&gt;{{ label }} +1&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<h3>父元件：傳值並處理事件</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { ref } from 'vue'
+import CounterButton from './components/CounterButton.vue'
+
+const count = ref(0)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;數量：{{ count }}&lt;/p&gt;
+  &lt;CounterButton label="增加" @@increment="count += $event" /&gt;
+&lt;/template&gt;</code></pre>
+<p>Props 是唯讀輸入，不要在子元件直接修改。事件名稱可用小寫加連字號，例如 <code>update-value</code>。使用 <code>v-model</code> 時，Vue 3 元件慣例是 <code>modelValue</code> prop 搭配 <code>update:modelValue</code> 事件。</p>
+<h3>其他元件溝通方式</h3>
+<ul><li>父子關係：props 與 emits。</li><li>深層共享資料：依需求使用 provide/inject。</li><li>跨頁或多個不相關元件共用狀態：使用 Pinia（第 8 章）。</li></ul>
+<p>避免以全域事件總線或直接存取父子元件實例作為預設方案，因為資料來源與更新關係會變得不清楚。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 04：元件、Props 與 Emits"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue 3 單檔元件、props 與 emits 建立清晰的父子元件資料流。"; await base.SetParametersAsync(ParameterView.Empty); } }

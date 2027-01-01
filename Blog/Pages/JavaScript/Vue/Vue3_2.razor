@@ -1,0 +1,38 @@
+@page "/vue3-2"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 02：模板語法與指令</h1>
+<h2><b>02｜模板語法與指令</b></h2>
+<p>Vue 模板是帶有 HTML 擴充語法的標記。插值用來顯示文字，指令則以 <code>v-</code> 開頭，讓元素依資料呈現或回應操作。</p>
+<h3>插值與屬性綁定</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { ref } from 'vue'
+const title = ref('待辦清單')
+const link = 'https://vuejs.org/'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;{{ title }}&lt;/h1&gt;
+  &lt;a :href="link"&gt;Vue 官方文件&lt;/a&gt;
+&lt;/template&gt;</code></pre>
+<p><code>{{ }}</code> 顯示文字內容；<code>:</code> 是 <code>v-bind:</code> 的縮寫，將 JavaScript 值綁到 HTML 屬性。事件用 <code>@click</code>（即 <code>v-on:click</code>）綁定。</p>
+<h3>條件、列表與事件</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { ref } from 'vue'
+const show = ref(true)
+const items = ref(['讀文件', '做練習'])
+const count = ref(0)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p v-if="show"&gt;歡迎學習 Vue&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li v-for="item in items" :key="item"&gt;{{ item }}&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button @@click="count++"&gt;已點擊 {{ count }} 次&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<p><code>v-if</code> 會依條件建立或移除元素；只切換可見狀態時可用 <code>v-show</code>。清單的每個項目都應提供穩定且唯一的 <code>:key</code>，避免更新時錯配 DOM。</p>
+<h3>常用指令速查</h3>
+<ul><li><code>v-text</code> 顯示文字，<code>v-html</code> 插入 HTML（只對可信內容使用）。</li><li><code>v-bind</code> 綁定屬性，縮寫 <code>:</code>。</li><li><code>v-on</code> 綁定事件，縮寫 <code>@</code>；可用 <code>@click.once</code> 等修飾子。</li><li><code>v-if / v-else-if / v-else</code> 條件渲染；<code>v-for</code> 迭代清單。</li><li><code>v-model</code> 建立表單欄位的雙向綁定，下一章節詳述。</li></ul>
+<p>模板中的運算應保持簡單；較複雜的顯示邏輯移到 computed，事件處理移到函式，會更容易維護。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 02：模板語法與指令"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "學會 Vue 3 插值、屬性與事件綁定、條件渲染和列表指令。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -1,0 +1,37 @@
+@page "/vue3-7"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 07：Vue Router 路由</h1>
+<h2><b>07｜Vue Router 路由</b></h2>
+<p>Vue Router 是 Vue 官方路由方案。它根據網址選擇要顯示的元件，支援巢狀路由、參數與導覽守衛。先安裝套件：</p>
+<pre><code class="bash">npm install vue-router</code></pre>
+<h3>建立路由</h3>
+<pre><code class="javascript">// src/router.js
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from './views/HomeView.vue'
+import AboutView from './views/AboutView.vue'
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', component: HomeView },
+    { path: '/about', component: AboutView },
+    { path: '/users/:id', component: () =&gt; import('./views/UserView.vue') }
+  ]
+})
+export default router</code></pre>
+<p>在入口安裝 Router，再於根元件放置導覽與路由出口：</p>
+<pre><code class="javascript">// src/main.js
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+
+createApp(App).use(router).mount('#app')</code></pre>
+<pre><code class="html">&lt;nav&gt;
+  &lt;RouterLink to="/"&gt;首頁&lt;/RouterLink&gt;
+  &lt;RouterLink to="/about"&gt;關於&lt;/RouterLink&gt;
+&lt;/nav&gt;
+&lt;RouterView /&gt;</code></pre>
+<p><code>RouterLink</code> 進行客戶端導覽，<code>RouterView</code> 顯示目前匹配的頁面。參數可用 <code>useRoute().params.id</code> 讀取；程式導覽則用 <code>useRouter().push('/about')</code>。</p>
+<p>使用 History 模式部署時，主機需要把未知路徑回退到 <code>index.html</code>，否則直接重新整理子路徑會 404。若主機無法設定回退，可評估 hash 模式。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 07：Vue Router 路由"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "安裝並設定 Vue Router，使用 RouterLink、RouterView、路由參數與 History 模式。"; await base.SetParametersAsync(ParameterView.Empty); } }

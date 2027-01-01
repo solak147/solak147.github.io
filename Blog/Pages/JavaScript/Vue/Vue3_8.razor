@@ -1,0 +1,43 @@
+@page "/vue3-8"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 08：Pinia 狀態管理</h1>
+<h2><b>08｜Pinia 狀態管理</b></h2>
+<p>當多個頁面需要共享同一份狀態，或狀態流程已不適合放在單一元件，可以使用 Pinia。簡單的父子資料仍以 props/emits 處理，避免太早引入全域 store。</p>
+<h3>建立 Store</h3>
+<pre><code class="bash">npm install pinia</code></pre>
+<pre><code class="javascript">// src/stores/cart.js
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+
+export const useCartStore = defineStore('cart', () =&gt; {
+  const items = ref([])
+  const count = computed(() =&gt; items.value.length)
+  function add(item) {
+    items.value.push(item)
+  }
+  function clear() {
+    items.value = []
+  }
+  return { items, count, add, clear }
+})</code></pre>
+<p>這是 Pinia 的 Setup Store：以 <code>ref</code> 宣告狀態、<code>computed</code> 宣告衍生值、函式負責操作。Store ID 必須在應用內唯一。</p>
+<h3>安裝並在元件使用</h3>
+<pre><code class="javascript">// src/main.js
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import App from './App.vue'
+
+createApp(App).use(createPinia()).mount('#app')</code></pre>
+<pre><code class="html">&lt;script setup&gt;
+import { useCartStore } from './stores/cart'
+const cart = useCartStore()
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;品項數：{{ cart.count }}&lt;/p&gt;
+  &lt;button @@click="cart.add({ id: Date.now(), name: '筆記本' })"&gt;加入&lt;/button&gt;
+  &lt;button @@click="cart.clear()"&gt;清空&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<p>Pinia 沒有 Vuex 必須透過 mutation 修改狀態的限制。若要解構 store 的響應式 state/getter，可使用 <code>storeToRefs</code>；action 可直接從 store 解構。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 08：Pinia 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Pinia 定義共享狀態、衍生值與 actions，並安裝到 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }

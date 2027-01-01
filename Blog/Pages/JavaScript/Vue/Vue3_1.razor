@@ -1,0 +1,32 @@
+@page "/vue3-1"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 教學 01：認識 Vue 3 與建立專案</h1>
+<h2><b>01｜認識 Vue 3 與建立專案</b></h2>
+<p>Vue 是用來建立互動式介面的 JavaScript 框架。你描述資料與畫面之間的關係，資料改變時 Vue 會更新相應的畫面。以下以 Vue 3、Vite 與單檔元件（SFC）作為主線。</p>
+<h3>準備環境</h3>
+<p>先安裝目前受支援的 Node.js LTS。用官方建立工具建立專案，選擇 JavaScript 或 TypeScript，以及需要的功能：</p>
+<pre><code class="bash">npm create vue@@latest
+cd my-vue-app
+npm install
+npm run dev</code></pre>
+<p>建立工具會產生 Vite 專案。日常開發使用 <code>npm run dev</code>；發佈前用 <code>npm run build</code> 產生靜態檔案。</p>
+<h3>第一個單檔元件</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { ref } from 'vue'
+
+const message = ref('Hello, Vue 3!')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;{{ message }}&lt;/h1&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+h1 { color: #42b883; }
+&lt;/style&gt;</code></pre>
+<p>一個 <code>.vue</code> 檔案可放元件邏輯、模板與樣式。<code>&lt;script setup&gt;</code> 是 Composition API 的簡潔寫法；本系列都以它為主。JavaScript 基礎、HTML 與 CSS 會讓後續內容更容易理解。</p>
+<h3>專案結構</h3>
+<ul><li><code>src/main.js</code>：建立 Vue App、安裝全域插件並掛載。</li><li><code>src/App.vue</code>：應用程式根元件。</li><li><code>src/components/</code>：可重用的介面元件。</li><li><code>public/</code>：不經打包處理、以固定路徑提供的靜態檔案。</li></ul>
+<p>入口通常會呼叫 <code>createApp(App).mount('#app')</code>。元件內的資料與事件在下一章開始使用。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 01：認識 Vue 3 與建立專案"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "從 Vue 3 與 Vite 專案建立開始，認識單檔元件和基本專案結構。"; await base.SetParametersAsync(ParameterView.Empty); } }
