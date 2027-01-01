@@ -1,0 +1,32 @@
+@page "/vue3-11"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 11：Transition、Teleport 與 KeepAlive</h1>
+<h2><b>11｜Transition、Teleport 與 KeepAlive</b></h2>
+<p>Vue 內建元件能處理介面動畫、彈出層和元件快取。它們不需安裝套件，會依模板狀態配合 Vue 的更新流程。</p>
+<h3>Transition：進場與離場</h3>
+<pre><code class="html">&lt;Transition name="fade"&gt;
+  &lt;p v-if="visible"&gt;狀態已開啟&lt;/p&gt;
+&lt;/Transition&gt;
+
+&lt;style scoped&gt;
+.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+&lt;/style&gt;</code></pre>
+<p><code>Transition</code> 會在元素進出 DOM 時加上對應 class。列表項目新增、移除或排序時可用 <code>TransitionGroup</code>，每個項目仍需穩定的 <code>key</code>。</p>
+<h3>Teleport：把 DOM 放到其他位置</h3>
+<pre><code class="html">&lt;Teleport to="body"&gt;
+  &lt;div v-if="dialogOpen" class="dialog-backdrop"&gt;
+    &lt;section role="dialog" aria-modal="true" aria-labelledby="dialog-title"&gt;
+      &lt;h2 id="dialog-title"&gt;確認操作&lt;/h2&gt;
+      &lt;button &#64;click="dialogOpen = false"&gt;關閉&lt;/button&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/Teleport&gt;</code></pre>
+<p>Teleport 只改變 DOM 放置位置，元件仍保有原本的 props、事件與邏輯關係。對話框還要自行處理焦點移入／移出、Esc 關閉與背景捲動等無障礙細節。</p>
+<h3>KeepAlive：保留切換中的元件狀態</h3>
+<pre><code class="html">&lt;KeepAlive :max="5"&gt;
+  &lt;component :is="activeTab" /&gt;
+&lt;/KeepAlive&gt;</code></pre>
+<p>動態元件切走時預設會卸載；KeepAlive 會快取最近使用的元件實例，切回時保留內部狀態。需要在快取切換時執行工作，可用 <code>onActivated</code> 與 <code>onDeactivated</code>；快取有上限時使用 <code>max</code> 控制。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 11：Transition、Teleport 與 KeepAlive"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue 內建 Transition、TransitionGroup、Teleport 與 KeepAlive 增強介面行為。"; await base.SetParametersAsync(ParameterView.Empty); } }

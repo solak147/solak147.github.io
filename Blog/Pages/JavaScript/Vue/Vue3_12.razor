@@ -1,0 +1,31 @@
+@page "/vue3-12"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 12：自訂指令與 Plugin</h1>
+<h2><b>12｜自訂指令與 Plugin</b></h2>
+<p>自訂指令適合重用少量、低階的 DOM 操作；可重用的資料與應用邏輯通常應先用 composable。Plugin 則用來安裝跨應用共用的功能。</p>
+<h3>建立自訂指令</h3>
+<pre><code class="html">&lt;script setup&gt;
+const vFocus = {
+  mounted: (element) =&gt; element.focus()
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;input v-focus aria-label="搜尋" /&gt;
+&lt;/template&gt;</code></pre>
+<p>在 <code>&lt;script setup&gt;</code> 中以 <code>v</code> 開頭的變數可作為本元件指令。需要更新時可再實作 <code>updated</code> hook；僅在一般 HTML 元素上操作 DOM 才是自訂指令的主要用途。</p>
+<h3>建立 Plugin</h3>
+<pre><code class="javascript">// featurePlugin.js
+export const featurePlugin = {
+  install(app, options) {
+    app.provide('featureFlags', options.flags)
+  }
+}
+
+// main.js
+createApp(App)
+  .use(featurePlugin, { flags: { betaPanel: false } })
+  .mount('#app')</code></pre>
+<p>Plugin 可透過 <code>app.provide</code>、<code>app.component</code> 或 <code>app.directive</code> 安裝應用層功能。優先使用明確的 provide/inject 或匯入，少依賴任意新增的全域變數，能讓來源更容易追蹤。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 12：自訂指令與 Plugin"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "了解 Vue 3 自訂指令適用時機，並建立可透過 app.use 安裝的 Plugin。"; await base.SetParametersAsync(ParameterView.Empty); } }

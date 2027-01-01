@@ -36,5 +36,12 @@ const count = ref(0)
 <h3>常用指令速查</h3>
 <ul><li><code>v-text</code> 顯示文字，<code>v-html</code> 插入 HTML（只對可信內容使用）。</li><li><code>v-bind</code> 綁定屬性，縮寫 <code>:</code>。</li><li><code>v-on</code> 綁定事件，縮寫 <code>&#64;</code>；可用 <code>&#64;click.once</code> 等修飾子。</li><li><code>v-if / v-else-if / v-else</code> 條件渲染；<code>v-for</code> 迭代清單。</li><li><code>v-model</code> 建立表單欄位的雙向綁定，下一章節詳述。</li></ul>
 <p>模板中的運算應保持簡單；較複雜的顯示邏輯移到 computed，事件處理移到函式，會更容易維護。</p>
+<h3>依狀態切換 class 與 style</h3>
+<p>除了綁定文字與屬性，也常依狀態切換樣式。class 可綁物件或陣列；style 可綁 JavaScript 物件：</p>
+<pre><code class="html">&lt;p :class="{ active: isActive, muted: !isActive }"
+   :style="{ color: textColor }"&gt;
+  {{ message }}
+&lt;/p&gt;</code></pre>
+<p>Vue 會把 class/style 綁定與元素原有的靜態 class/style 合併。</p>
 <p>Vue 3 已移除 Vue 2 的模板 Filter（例如 <code>{{ value | format }}</code>）。顯示格式請用 computed 或函式處理；已有 Vue 2 Filter 筆記只適用於維護舊專案。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 02：模板語法與指令"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "學會 Vue 3 插值、屬性與事件綁定、條件渲染和列表指令。"; await base.SetParametersAsync(ParameterView.Empty); } }

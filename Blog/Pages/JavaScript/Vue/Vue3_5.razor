@@ -23,6 +23,17 @@ onUnmounted(() =&gt; {
   window.clearInterval(timer)
 })</code></pre>
 <p>生命週期函式要在 setup 執行期間同步呼叫，Vue 才能將它連到目前元件。</p>
+<h3>等待畫面更新：nextTick</h3>
+<p>響應式狀態改變後，DOM 更新會排程到下一輪。若接著要讀取更新後的 DOM，可等待 <code>nextTick</code>：</p>
+<pre><code class="javascript">import { nextTick, ref } from 'vue'
+const message = ref('尚未更新')
+
+async function updateMessage() {
+  message.value = '已更新'
+  await nextTick()
+  console.log(document.querySelector('#message')?.textContent)
+}</code></pre>
+<pre><code class="html">&lt;p id="message"&gt;{{ message }}&lt;/p&gt;</code></pre>
 <h3>Template Ref 取得 DOM</h3>
 <pre><code class="html">&lt;script setup&gt;
 import { onMounted, useTemplateRef } from 'vue'

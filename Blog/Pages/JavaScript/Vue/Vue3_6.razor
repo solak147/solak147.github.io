@@ -25,7 +25,15 @@ function submit() {
     &lt;button :disabled="!name.trim() || !agreed"&gt;送出&lt;/button&gt;
   &lt;/form&gt;
 &lt;/template&gt;</code></pre>
-<p><code>.prevent</code> 阻止瀏覽器預設送出行為；<code>.trim</code> 自動移除文字前後空白。驗證錯誤應明確顯示並提供可理解的欄位標籤。</p>
+<p><code>.prevent</code> 阻止瀏覽器預設送出行為；<code>.trim</code> 自動移除文字前後空白。驗證錯誤應明確顯示並提供可理解的欄位標籤。checkbox 可綁 boolean 或陣列，radio 適合單選，select 可直接用 <code>v-model</code> 綁定目前選項。</p>
+<pre><code class="html">&lt;label&gt;&lt;input type="checkbox" value="vue" v-model="topics" /&gt; Vue&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" value="css" v-model="topics" /&gt; CSS&lt;/label&gt;
+&lt;select v-model="level"&gt;
+  &lt;option disabled value=""&gt;請選擇程度&lt;/option&gt;
+  &lt;option value="beginner"&gt;初學&lt;/option&gt;
+  &lt;option value="advanced"&gt;進階&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+<p>多個 checkbox 共用一個陣列型的 <code>topics</code>；選取項目會自動加入或移出陣列。</p>
 <h3>列表新增與刪除</h3>
 <pre><code class="javascript">import { ref } from 'vue'
 const tasks = ref([{ id: 1, text: '讀完本章' }])

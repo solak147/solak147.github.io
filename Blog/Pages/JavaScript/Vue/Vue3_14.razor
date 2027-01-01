@@ -1,0 +1,33 @@
+@page "/vue3-14"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 14：元件測試</h1>
+<h2><b>14｜元件測試</b></h2>
+<p>元件測試應驗證使用者看到的畫面與互動結果，而不是綁死內部實作。Vue 官方推薦使用 Vitest 搭配 Vue Test Utils；建立 Vue 專案時可在 create-vue 選擇 Vitest。</p>
+<h3>安裝元件測試工具</h3>
+<pre><code class="bash">npm install -D vitest &#64;vue/test-utils jsdom</code></pre>
+<p>Vitest 使用 Vite 的轉換設定，可直接載入 <code>.vue</code> 元件。測試環境可在 Vitest 設定為 <code>jsdom</code>；建立專案工具若已產生測試設定，沿用它即可。</p>
+<h3>測試按鈕行為</h3>
+<pre><code class="html">&lt;!-- Counter.vue --&gt;
+&lt;script setup&gt;
+import { ref } from 'vue'
+const count = ref(0)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;p&gt;{{ count }}&lt;/p&gt;
+  &lt;button &#64;click="count++"&gt;增加&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<pre><code class="javascript">// Counter.test.js
+import { describe, expect, it } from 'vitest'
+import { mount } from '&#64;vue/test-utils'
+import Counter from './Counter.vue'
+
+describe('Counter', () =&gt; {
+  it('點擊按鈕後顯示新數值', async () =&gt; {
+    const wrapper = mount(Counter)
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.get('p').text()).toBe('1')
+  })
+})</code></pre>
+<p>除了元件，也可單獨測試 composable 與一般函式。測試 Pinia 或 Router 時，透過 mount options 安裝對應 plugin；網路請求則以 mock 控制回應。元件測試不取代端對端測試，但能快速驗證主要互動。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 14：元件測試"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "以 Vitest 與 Vue Test Utils 測試 Vue 3 元件的使用者可見行為。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -47,4 +47,29 @@ const model = defineModel({ type: String, required: true })
 <ul><li>父子關係：props 與 emits。</li><li>深層共享資料：依需求使用 provide/inject。</li><li>跨頁或多個不相關元件共用狀態：使用 Pinia（第 8 章）。</li></ul>
 <p>避免以全域事件總線或直接存取父子元件實例作為預設方案，因為資料來源與更新關係會變得不清楚。</p>
 <p>需要依狀態切換元件時，可用動態元件 <code>&lt;component :is="activeComponent" /&gt;</code>，其中 <code>activeComponent</code> 是已匯入的元件。HTML 字串不會因為放進 <code>v-html</code> 就變成 Vue 元件；不要編譯或掛載不可信字串。</p>
+<h3>Slots：讓父元件提供內容</h3>
+<p>Props 傳資料，slot 則讓父元件決定子元件某個區域要放什麼內容。具名 slot 可提供多個內容位置：</p>
+<pre><code class="html">&lt;!-- BaseCard.vue --&gt;
+&lt;article class="card"&gt;
+  &lt;header&gt;&lt;slot name="header"&gt;預設標題&lt;/slot&gt;&lt;/header&gt;
+  &lt;slot /&gt;
+&lt;/article&gt;
+
+&lt;!-- Parent.vue --&gt;
+&lt;BaseCard&gt;
+  &lt;template #header&gt;今日提醒&lt;/template&gt;
+  &lt;p&gt;記得完成練習。&lt;/p&gt;
+&lt;/BaseCard&gt;</code></pre>
+<p>若子元件要把資料交給 slot 內容，使用 scoped slot，例如 <code>&lt;slot :item="item" /&gt;</code>，父元件以 <code>&lt;template #default="{ item }"&gt;</code> 接收。</p>
+<h3>provide / inject：跨層傳遞</h3>
+<p>當深層子孫都需要同一份資料，不想逐層轉傳 props，可用 provide/inject。提供 ref 時，注入端也能保有響應性：</p>
+<pre><code class="javascript">// 祖先元件
+import { provide, ref } from 'vue'
+const theme = ref('dark')
+provide('theme', theme)
+
+// 深層子元件
+import { inject, ref } from 'vue'
+const theme = inject('theme', ref('light'))</code></pre>
+<p>provide/inject 適合元件樹內的共享依賴；大型應用跨頁共享的業務狀態仍可用 Pinia。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 04：元件、Props 與 Emits"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue 3 單檔元件、props 與 emits 建立清晰的父子元件資料流。"; await base.SetParametersAsync(ParameterView.Empty); } }

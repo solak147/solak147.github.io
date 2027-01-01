@@ -1,0 +1,24 @@
+@page "/vue3-13"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 13：效能與非同步元件</h1>
+<h2><b>13｜效能與非同步元件</b></h2>
+<p>Vue 對一般介面已做了許多最佳化。先用瀏覽器效能面板或 Vue Devtools 找出瓶頸，再針對實際熱點修改；不要先替小元件加上快取指令。</p>
+<h3>延遲載入較大的元件</h3>
+<pre><code class="javascript">import { defineAsyncComponent } from 'vue'
+
+const ReportPanel = defineAsyncComponent(() =&gt;
+  import('./components/ReportPanel.vue')
+)</code></pre>
+<p>非同步元件可把不常用的畫面拆成獨立檔案，需要時才載入。Router 的動態 import 也能為頁面做相同的程式碼分割。</p>
+<h3>控制不必要的更新</h3>
+<ul><li><code>v-once</code>：內容初次渲染後永不更新，僅用於確定不變的區塊。</li><li><code>v-memo</code>：依相依值是否改變，略過大型子樹或列表的更新；先確認更新確實是瓶頸再使用。</li><li>大型列表可用虛擬列表，只渲染視窗附近項目；單靠 <code>v-for</code> 即使很快，數萬個 DOM 節點仍會增加成本。</li></ul>
+<h3>大型不可變資料</h3>
+<pre><code class="javascript">import { shallowRef } from 'vue'
+
+const rows = shallowRef(largeRows)
+// 以新陣列取代根值，會觸發更新
+rows.value = [...rows.value, newRow]
+// shallowRef 不追蹤巢狀欄位的原地修改</code></pre>
+<p><code>shallowRef</code> 只追蹤根值，適合大型、以不可變方式更新的資料。一般表單與小型物件仍使用 <code>ref</code>/<code>reactive</code> 即可。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 13：效能與非同步元件"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "透過非同步元件、v-once、v-memo、虛擬列表與 shallowRef 處理 Vue 3 效能需求。"; await base.SetParametersAsync(ParameterView.Empty); } }

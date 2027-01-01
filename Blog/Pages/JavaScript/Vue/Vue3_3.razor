@@ -32,4 +32,8 @@ watch(keyword, (newValue, oldValue) =&gt; {
   console.log(`搜尋字詞由 ${oldValue} 變成 ${newValue}`)
 })</code></pre>
 <p><code>watch</code> 適合有副作用的工作，例如同步網址、延遲搜尋或呼叫 API。只要由既有狀態推導另一個值，優先用 computed。監看 reactive 物件的巢狀變化需留意 deep watch 的成本。</p>
+<p><code>watchEffect</code> 會立即執行一次，並自動追蹤函式中讀取的響應式值；適合依賴來源不固定的簡單副作用。需要明確指定來源、取得新舊值或控制執行時機時，用 <code>watch</code> 較清楚。</p>
+<pre><code class="javascript">import { ref, watchEffect } from 'vue'
+const keyword = ref('Vue')
+watchEffect(() =&gt; console.log('目前搜尋：', keyword.value))</code></pre>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 03：響應式、Computed 與 Watch"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "理解 ref、reactive、computed 與 watch，掌握 Vue 3 響應式資料的基本選擇。"; await base.SetParametersAsync(ParameterView.Empty); } }

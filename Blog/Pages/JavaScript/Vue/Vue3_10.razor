@@ -1,0 +1,27 @@
+@page "/vue3-10"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 10：進階路由與導覽守衛</h1>
+<h2><b>10｜進階路由與導覽守衛</b></h2>
+<p>Vue Router 可組織巢狀頁面、延遲載入路由元件，並在導覽前檢查條件。下例把設定頁當作父路由，子頁面會顯示在設定版型內的 <code>RouterView</code>。</p>
+<h3>巢狀路由與延遲載入</h3>
+<pre><code class="javascript">const routes = [
+  {
+    path: '/settings',
+    component: () =&gt; import('./views/SettingsLayout.vue'),
+    children: [
+      { path: 'profile', component: () =&gt; import('./views/ProfileView.vue') },
+      { path: 'security', component: () =&gt; import('./views/SecurityView.vue') }
+    ]
+  }
+]</code></pre>
+<p>子路由 path 不加開頭斜線時會接在父路徑後方，網址分別是 <code>/settings/profile</code> 與 <code>/settings/security</code>。在 <code>SettingsLayout.vue</code> 中放入 <code>&lt;RouterView /&gt;</code> 顯示子頁。</p>
+<h3>導覽守衛</h3>
+<pre><code class="javascript">router.beforeEach((to) =&gt; {
+  if (to.meta.requiresAuth &amp;&amp; !isLoggedIn()) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+})</code></pre>
+<p>在路由設定加入 <code>meta: { requiresAuth: true }</code>，守衛就能共用檢查邏輯。沒有回傳值代表放行；回傳路由位置會改走新目標。前端守衛只負責導覽體驗，API 與後端仍必須自行驗證權限。</p>
+<p>路由元件使用動態 import 後會形成分割區塊，瀏覽器需要時才載入。守衛也可定義在單一路由或元件內；全域守衛適合共通規則，避免把所有頁面流程塞進同一段程式。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 10：進階路由與導覽守衛"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue Router 巢狀路由、延遲載入與導覽守衛組織大型 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }
