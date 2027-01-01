@@ -1,3 +1,5 @@
+@implements IDisposable
+
 <header class="sidebar-brand">
     <a class="brand-link" href="./">
         <span class="brand-mark">中</span>
@@ -7,131 +9,175 @@
 
 <nav>
     <MudNavMenu Class="navlist">
-        <MudNavGroup Title="Vue 3 教學" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./vue3-1")'>01｜認識 Vue 3 與建立專案</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-2")'>02｜模板語法與指令</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-3")'>03｜響應式、Computed 與 Watch</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-4")'>04｜元件、Props 與 Emits</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-5")'>05｜生命週期與 DOM Refs</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-6")'>06｜表單、列表與驗證</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-7")'>07｜Vue Router 路由</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-8")'>08｜Pinia 狀態管理</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-9")'>09｜API、Composable 與收尾</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-10")'>10｜進階路由與導覽守衛</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-11")'>11｜Transition、Teleport 與 KeepAlive</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-12")'>12｜自訂指令與 Plugin</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-13")'>13｜效能與非同步元件</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue3-14")'>14｜元件測試</MudNavLink>
+        <MudNavGroup Title="Vue 3 教學" @bind-Expanded="vue3Expanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/vue3-1" Match="NavLinkMatch.All">01｜認識 Vue 3 與建立專案</MudNavLink>
+            <MudNavLink Href="/vue3-2" Match="NavLinkMatch.All">02｜模板語法與指令</MudNavLink>
+            <MudNavLink Href="/vue3-3" Match="NavLinkMatch.All">03｜響應式、Computed 與 Watch</MudNavLink>
+            <MudNavLink Href="/vue3-4" Match="NavLinkMatch.All">04｜元件、Props 與 Emits</MudNavLink>
+            <MudNavLink Href="/vue3-5" Match="NavLinkMatch.All">05｜生命週期與 DOM Refs</MudNavLink>
+            <MudNavLink Href="/vue3-6" Match="NavLinkMatch.All">06｜表單、列表與驗證</MudNavLink>
+            <MudNavLink Href="/vue3-7" Match="NavLinkMatch.All">07｜Vue Router 路由</MudNavLink>
+            <MudNavLink Href="/vue3-8" Match="NavLinkMatch.All">08｜Pinia 狀態管理</MudNavLink>
+            <MudNavLink Href="/vue3-9" Match="NavLinkMatch.All">09｜API、Composable 與收尾</MudNavLink>
+            <MudNavLink Href="/vue3-10" Match="NavLinkMatch.All">10｜進階路由與導覽守衛</MudNavLink>
+            <MudNavLink Href="/vue3-11" Match="NavLinkMatch.All">11｜Transition、Teleport 與 KeepAlive</MudNavLink>
+            <MudNavLink Href="/vue3-12" Match="NavLinkMatch.All">12｜自訂指令與 Plugin</MudNavLink>
+            <MudNavLink Href="/vue3-13" Match="NavLinkMatch.All">13｜效能與非同步元件</MudNavLink>
+            <MudNavLink Href="/vue3-14" Match="NavLinkMatch.All">14｜元件測試</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Vue 2 教學（維護舊專案）" Expanded="false" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./vue2-1")'>01｜版本定位與專案入門</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-2")'>02｜模板、指令與表單</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-3")'>03｜資料、Computed、Watch 與生命週期</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-4")'>04｜元件、Props、Events 與 Slots</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-5")'>05｜Vue 2 響應式限制</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-6")'>06｜Vue Router 3</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-7")'>07｜Vuex 3 狀態管理</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-8")'>08｜API 與 Axios</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vue2-9")'>09｜Vue 2 到 Vue 3 遷移對照</MudNavLink>
+        <MudNavGroup Title="Vue 2 教學（維護舊專案）" @bind-Expanded="vue2Expanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/vue2-1" Match="NavLinkMatch.All">01｜版本定位與專案入門</MudNavLink>
+            <MudNavLink Href="/vue2-2" Match="NavLinkMatch.All">02｜模板、指令與表單</MudNavLink>
+            <MudNavLink Href="/vue2-3" Match="NavLinkMatch.All">03｜資料、Computed、Watch 與生命週期</MudNavLink>
+            <MudNavLink Href="/vue2-4" Match="NavLinkMatch.All">04｜元件、Props、Events 與 Slots</MudNavLink>
+            <MudNavLink Href="/vue2-5" Match="NavLinkMatch.All">05｜Vue 2 響應式限制</MudNavLink>
+            <MudNavLink Href="/vue2-6" Match="NavLinkMatch.All">06｜Vue Router 3</MudNavLink>
+            <MudNavLink Href="/vue2-7" Match="NavLinkMatch.All">07｜Vuex 3 狀態管理</MudNavLink>
+            <MudNavLink Href="/vue2-8" Match="NavLinkMatch.All">08｜API 與 Axios</MudNavLink>
+            <MudNavLink Href="/vue2-9" Match="NavLinkMatch.All">09｜Vue 2 到 Vue 3 遷移對照</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Vue 套件／部署補充" Expanded="false" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./vuegzip")'>gzip 壓縮</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vueaxios")'>Axios 套件</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vueswiper")'>Swiper 套件</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vuevideo")'>Video.js 套件</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./vueloadsh")'>Lodash 套件</MudNavLink>
+        <MudNavGroup Title="Vue 套件／部署補充" @bind-Expanded="vuePackagesExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/vuegzip" Match="NavLinkMatch.All">gzip 壓縮</MudNavLink>
+            <MudNavLink Href="/vueaxios" Match="NavLinkMatch.All">Axios 套件</MudNavLink>
+            <MudNavLink Href="/vueswiper" Match="NavLinkMatch.All">Swiper 套件</MudNavLink>
+            <MudNavLink Href="/vuevideo" Match="NavLinkMatch.All">Video.js 套件</MudNavLink>
+            <MudNavLink Href="/vueloadsh" Match="NavLinkMatch.All">Lodash 套件</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Nuxt" Expanded="false" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./nuxt1")'>Nuxt 生命週期</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./nuxt2")'>Nuxt 使用 axios、proxy 解決跨域請求 (CORS)</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./nuxt2build")'>Nuxt2打包部署到線上</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./nuxt3env")'>Nuxt3 + TypeScript + ESLint + Prettier 環境建置</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./nuxt3tailwindcss")'>Nuxt3 use TailwindCss</MudNavLink>
+        <MudNavGroup Title="Nuxt" @bind-Expanded="nuxtExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/nuxt1" Match="NavLinkMatch.All">Nuxt 生命週期</MudNavLink>
+            <MudNavLink Href="/nuxt2" Match="NavLinkMatch.All">Nuxt 使用 axios、proxy 解決跨域請求 (CORS)</MudNavLink>
+            <MudNavLink Href="/nuxt2build" Match="NavLinkMatch.All">Nuxt2打包部署到線上</MudNavLink>
+            <MudNavLink Href="/nuxt3env" Match="NavLinkMatch.All">Nuxt3 + TypeScript + ESLint + Prettier 環境建置</MudNavLink>
+            <MudNavLink Href="/nuxt3tailwindcss" Match="NavLinkMatch.All">Nuxt3 use TailwindCss</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="JavaScript" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./javascript1")'>Promise 簡介</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascript2")'>使用 Promise 達到同步等待js資源載入</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascript3")'>傳統函式 VS 箭頭函式</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascript4")'>Cookie、LocalStorage、SessionStorage 差異</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascriptIframe")'>iframe子頁面跨域向父頁面傳遞消息</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascriptGA")'>Google Analytics (GA4) 分析追蹤網站</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./javascriptHistoryBack")'>阻止行動裝置觸發返回事件</MudNavLink>
-            <MudNavGroup Title="Typescript" Expanded="false" Icon="@Icons.Filled.Storage">
-                <MudNavLink OnClick='() => toggle("./tswebpack")'>Webpack 環境建構</MudNavLink>
+        <MudNavGroup Title="JavaScript" @bind-Expanded="javascriptExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/javascript1" Match="NavLinkMatch.All">Promise 簡介</MudNavLink>
+            <MudNavLink Href="/javascript2" Match="NavLinkMatch.All">使用 Promise 達到同步等待js資源載入</MudNavLink>
+            <MudNavLink Href="/javascript3" Match="NavLinkMatch.All">傳統函式 VS 箭頭函式</MudNavLink>
+            <MudNavLink Href="/javascript4" Match="NavLinkMatch.All">Cookie、LocalStorage、SessionStorage 差異</MudNavLink>
+            <MudNavLink Href="/javascriptIframe" Match="NavLinkMatch.All">iframe子頁面跨域向父頁面傳遞消息</MudNavLink>
+            <MudNavLink Href="/javascriptGA" Match="NavLinkMatch.All">Google Analytics (GA4) 分析追蹤網站</MudNavLink>
+            <MudNavLink Href="/javascriptHistoryBack" Match="NavLinkMatch.All">阻止行動裝置觸發返回事件</MudNavLink>
+            <MudNavGroup Title="Typescript" @bind-Expanded="typescriptExpanded" Icon="@Icons.Filled.Storage">
+                <MudNavLink Href="/tswebpack" Match="NavLinkMatch.All">Webpack 環境建構</MudNavLink>
             </MudNavGroup>
         </MudNavGroup>
-        <MudNavGroup Title="CSS" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./css1")'>EM 與 REM 的差異</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./css2")'>VH、VW、VMIN、VMAX</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./css3")'>Display Flex</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./cssboxsize")'>Box-sizing</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./cssRatio")'>實現固定寬高比</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./cssanim")'>[pkg] Animate.css</MudNavLink>
+        <MudNavGroup Title="CSS" @bind-Expanded="cssExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/css1" Match="NavLinkMatch.All">EM 與 REM 的差異</MudNavLink>
+            <MudNavLink Href="/css2" Match="NavLinkMatch.All">VH、VW、VMIN、VMAX</MudNavLink>
+            <MudNavLink Href="/css3" Match="NavLinkMatch.All">Display Flex</MudNavLink>
+            <MudNavLink Href="/cssboxsize" Match="NavLinkMatch.All">Box-sizing</MudNavLink>
+            <MudNavLink Href="/cssRatio" Match="NavLinkMatch.All">實現固定寬高比</MudNavLink>
+            <MudNavLink Href="/cssanim" Match="NavLinkMatch.All">[pkg] Animate.css</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Blazor" Expanded="false" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./blazor1")'>StateHasChanged</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./blazor2")'>Service Lifetime</MudNavLink>
+        <MudNavGroup Title="Blazor" @bind-Expanded="blazorExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/blazor1" Match="NavLinkMatch.All">StateHasChanged</MudNavLink>
+            <MudNavLink Href="/blazor2" Match="NavLinkMatch.All">Service Lifetime</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Flutter" Expanded="false" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./flutterenv")'>環境建置</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./flutter1")'>編譯錯誤 : missing an input or output annotation</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./flutter2")'>什麼是 Bloc Design Pattern</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./flutter3")'>MaterialApp</MudNavLink>
+        <MudNavGroup Title="Flutter" @bind-Expanded="flutterExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/flutterenv" Match="NavLinkMatch.All">環境建置</MudNavLink>
+            <MudNavLink Href="/flutter1" Match="NavLinkMatch.All">編譯錯誤 : missing an input or output annotation</MudNavLink>
+            <MudNavLink Href="/flutter2" Match="NavLinkMatch.All">什麼是 Bloc Design Pattern</MudNavLink>
+            <MudNavLink Href="/flutter3" Match="NavLinkMatch.All">MaterialApp</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Go" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./goenv")'>開發環境建置</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gomod")'>go mod 介紹</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./go1")'>通道 Channel</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gostruct")'>Struct</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gocsrf")'>CSRF - Cross-Site Request Forgery（跨站請求偽造）</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gosyncme")'>同步 MySql ElasticSearch</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gogin")'>[Gin]</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gorouter")'>[Gin] Router</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gogorm")'>[Gin] GORM</MudNavLink>
+        <MudNavGroup Title="Go" @bind-Expanded="goExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/goenv" Match="NavLinkMatch.All">開發環境建置</MudNavLink>
+            <MudNavLink Href="/gomod" Match="NavLinkMatch.All">go mod 介紹</MudNavLink>
+            <MudNavLink Href="/go1" Match="NavLinkMatch.All">通道 Channel</MudNavLink>
+            <MudNavLink Href="/gostruct" Match="NavLinkMatch.All">Struct</MudNavLink>
+            <MudNavLink Href="/gocsrf" Match="NavLinkMatch.All">CSRF - Cross-Site Request Forgery（跨站請求偽造）</MudNavLink>
+            <MudNavLink Href="/gosyncme" Match="NavLinkMatch.All">同步 MySql ElasticSearch</MudNavLink>
+            <MudNavLink Href="/gogin" Match="NavLinkMatch.All">[Gin]</MudNavLink>
+            <MudNavLink Href="/gorouter" Match="NavLinkMatch.All">[Gin] Router</MudNavLink>
+            <MudNavLink Href="/gogorm" Match="NavLinkMatch.All">[Gin] GORM</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="C#" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./csharp1")'>C#基礎 - new vs overrvide</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./csharp2")'>ASP.NET Core Web API 訊息處理器</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./csharp3")'>多國語系</MudNavLink>
+        <MudNavGroup Title="C#" @bind-Expanded="csharpExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/csharp1" Match="NavLinkMatch.All">C#基礎 - new vs overrvide</MudNavLink>
+            <MudNavLink Href="/csharp2" Match="NavLinkMatch.All">ASP.NET Core Web API 訊息處理器</MudNavLink>
+            <MudNavLink Href="/csharp3" Match="NavLinkMatch.All">多國語系</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Dart" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./dart1")'>Dart基礎 - 初入 Dart</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./dart2")'>Dart基礎 - 建構式</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./dart3")'>Dart基礎 - @@immutable</MudNavLink>
+        <MudNavGroup Title="Dart" @bind-Expanded="dartExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/dart1" Match="NavLinkMatch.All">Dart基礎 - 初入 Dart</MudNavLink>
+            <MudNavLink Href="/dart2" Match="NavLinkMatch.All">Dart基礎 - 建構式</MudNavLink>
+            <MudNavLink Href="/dart3" Match="NavLinkMatch.All">Dart基礎 - @@immutable</MudNavLink>
         </MudNavGroup>
-        <MudNavGroup Title="Web Deploy" Expanded="true" Icon="@Icons.Filled.Storage">
-            <MudNavLink OnClick='() => toggle("./githubpage")'>Blazor WebAssembly 使用 Github Pages 進行部屬</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gcpvm")'>Google Cloud Platform 創建虛擬主機 (VM) 來架設網站</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./gcpdocker")'>使用 Docker 建立 MySQL</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./reactsnap")'>SEO 優化 - SPA react-snap 預渲染</MudNavLink>
-            <MudNavLink OnClick='() => toggle("./h5seo")'>SEO 優化 - HTM5 語意標籤（Semantic Elements)</MudNavLink>
+        <MudNavGroup Title="Web Deploy" @bind-Expanded="webDeployExpanded" Icon="@Icons.Filled.Storage">
+            <MudNavLink Href="/githubpage" Match="NavLinkMatch.All">Blazor WebAssembly 使用 Github Pages 進行部屬</MudNavLink>
+            <MudNavLink Href="/gcpvm" Match="NavLinkMatch.All">Google Cloud Platform 創建虛擬主機 (VM) 來架設網站</MudNavLink>
+            <MudNavLink Href="/gcpdocker" Match="NavLinkMatch.All">使用 Docker 建立 MySQL</MudNavLink>
+            <MudNavLink Href="/reactsnap" Match="NavLinkMatch.All">SEO 優化 - SPA react-snap 預渲染</MudNavLink>
+            <MudNavLink Href="/h5seo" Match="NavLinkMatch.All">SEO 優化 - HTM5 語意標籤（Semantic Elements)</MudNavLink>
         </MudNavGroup>
     </MudNavMenu>
 </nav>
 
-@*@code {
-    [Parameter] public EventCallback OnNavigate { get; set; }
-
-    private bool collapseNavMenu = true;
-
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
-}*@
-
 @code {
-    [Parameter] public EventCallback OnNavigate { get; set; }
+    private bool vue3Expanded = true;
+    private bool vue2Expanded;
+    private bool vuePackagesExpanded;
+    private bool nuxtExpanded;
+    private bool javascriptExpanded = true;
+    private bool typescriptExpanded;
+    private bool cssExpanded = true;
+    private bool blazorExpanded;
+    private bool flutterExpanded;
+    private bool goExpanded = true;
+    private bool csharpExpanded = true;
+    private bool dartExpanded = true;
+    private bool webDeployExpanded = true;
 
-    public async Task toggle(string url = "")
+    protected override void OnInitialized()
     {
-        if (!String.IsNullOrEmpty(url))
-        {
-            Nav.NavigateTo(url);
-        }
+        Nav.LocationChanged += HandleLocationChanged;
+        ExpandGroupForUri(Nav.Uri);
+    }
 
-        await OnNavigate.InvokeAsync();
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        ExpandGroupForUri(args.Location);
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void ExpandGroupForUri(string uri)
+    {
+        var path = Nav.ToBaseRelativePath(uri).Split('?', '#')[0].Trim('/');
+        if (path.StartsWith("vue2-", StringComparison.OrdinalIgnoreCase))
+            vue2Expanded = true;
+        else if (path.StartsWith("vue3-", StringComparison.OrdinalIgnoreCase) ||
+                 new[] { "vue1", "vuerender", "vueemit", "vuecomponentstr", "vuefilter", "vuevuex" }
+                     .Contains(path, StringComparer.OrdinalIgnoreCase))
+            vue3Expanded = true;
+        else if (path.StartsWith("vue", StringComparison.OrdinalIgnoreCase))
+            vuePackagesExpanded = true;
+        else if (path.StartsWith("nuxt", StringComparison.OrdinalIgnoreCase))
+            nuxtExpanded = true;
+        else if (path.StartsWith("javascript", StringComparison.OrdinalIgnoreCase))
+            javascriptExpanded = true;
+        else if (path.Equals("tswebpack", StringComparison.OrdinalIgnoreCase))
+        {
+            javascriptExpanded = true;
+            typescriptExpanded = true;
+        }
+        else if (path.StartsWith("css", StringComparison.OrdinalIgnoreCase))
+            cssExpanded = true;
+        else if (path.StartsWith("blazor", StringComparison.OrdinalIgnoreCase))
+            blazorExpanded = true;
+        else if (path.StartsWith("flutter", StringComparison.OrdinalIgnoreCase))
+            flutterExpanded = true;
+        else if (path.StartsWith("go", StringComparison.OrdinalIgnoreCase))
+            goExpanded = true;
+        else if (path.StartsWith("csharp", StringComparison.OrdinalIgnoreCase))
+            csharpExpanded = true;
+        else if (path.StartsWith("dart", StringComparison.OrdinalIgnoreCase))
+            dartExpanded = true;
+        else if (new[] { "githubpage", "gcpvm", "gcpdocker", "reactsnap", "h5seo" }
+                     .Contains(path, StringComparer.OrdinalIgnoreCase))
+            webDeployExpanded = true;
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= HandleLocationChanged;
     }
 }
+

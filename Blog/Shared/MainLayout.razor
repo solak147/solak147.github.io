@@ -17,7 +17,7 @@
     <button class="sidebar-backdrop @(isMenuOpen ? "is-visible" : "")" type="button" aria-label="關閉導覽選單" @onclick="CloseMenu"></button>
 
     <aside class="sidebar @(isMenuOpen ? "is-open" : "")" aria-label="文章分類導覽">
-        <NavMenu OnNavigate="CloseMenu" />
+        <NavMenu />
     </aside>
 
     <main class="main-panel">
