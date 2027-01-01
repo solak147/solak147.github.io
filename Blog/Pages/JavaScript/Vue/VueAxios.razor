@@ -6,6 +6,8 @@
 <h2><b>Vue Axios 介紹</b></h2>
 <br />
 
+<p><b>維護提醒：</b>下方舊範例呼叫 <code>axios.create()</code> 卻沒有保存回傳的 instance，後續攔截器仍掛在全域 Axios。若採 Axios，請把回傳值存成例如 <code>const api = axios.create(...)</code>，並在 <code>api</code> 上設定攔截器與發送請求；新手也可先使用內建 fetch，參考本系列第 9 章。</p>
+
 <p>
     Vue.js 是一個流行的前端 JavaScript 框架，而 Axios 是一個基於 Promise 的 HTTP 請求庫，常用於在 Vue.js 中進行數據的獲取和提交。Axios 提供了簡潔而強大的 API，可以在瀏覽器和 Node.js 中執行 HTTP 請求。
     <br /> <br/>

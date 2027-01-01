@@ -40,4 +40,5 @@ const cart = useCartStore()
   &lt;button &#64;click="cart.clear()"&gt;清空&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <p>Pinia 沒有 Vuex 必須透過 mutation 修改狀態的限制。若要解構 store 的響應式 state/getter，可使用 <code>storeToRefs</code>；action 可直接從 store 解構。</p>
+<p>大型應用可按功能拆成多個 store，例如帳號、購物車與設定；store 本身就是可獨立使用的模組，不必先建立單一龐大 store。若要跨重新整理保留狀態，可另加持久化插件並只保存必要欄位；不要把密碼、私密金鑰或不該長期保留的憑證存入瀏覽器儲存空間。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 08：Pinia 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Pinia 定義共享狀態、衍生值與 actions，並安裝到 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -6,6 +6,8 @@
 <h2><b>Vue 元件與元件之間的溝通方式主要有以下幾種：</b></h2>
 <br />
 
+<p><b>版本提醒：</b>本文含 Event Bus、<code>$parent</code>/<code>$children</code> 等舊式建議。Vue 3 新程式請先用 props/emits；共享狀態再考慮 provide/inject 或 Pinia。新版範例請看本系列第 4 章。</p>
+
 <p>
     <span class="imtdot">Props in, Emit out：</span><br />
     這是Vue.js中最常用的元件溝通方式。父組件可以通過props將數據傳遞給子組件，子組件可以通過emit觸發自定義事件並將數據傳遞回父組件。這種方式適合用於父組件向子組件傳遞數據，並且子組件可以通過觸發事件來通知父組件。

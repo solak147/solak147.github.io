@@ -15,6 +15,7 @@ user.name = 'Kai'
 
 // 在模板中 ref 會自動解包：{{ count }}</code></pre>
 <p>簡單值或需要重新指派的資料通常用 <code>ref</code>；物件狀態可用 <code>reactive</code>。避免把 reactive 物件解構成普通變數，否則解構出的值可能失去響應性；需要解構時可看 <code>toRefs</code>。</p>
+<p>Vue 3 以 Proxy 追蹤 reactive 物件的讀寫，巢狀物件、陣列索引，以及新增或刪除屬性都能觸發更新；不需要 Vue 2 的 <code>Vue.set</code>。可以把流程想成「讀取時追蹤依賴、寫入時通知依賴」，Vue 會更新受影響的畫面與 computed。請透過 reactive proxy 修改資料，不要改動原始物件後期待畫面同步。</p>
 <h3>Computed：衍生資料</h3>
 <pre><code class="javascript">import { computed, ref } from 'vue'
 

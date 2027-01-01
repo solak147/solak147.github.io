@@ -29,7 +29,9 @@ const count = ref(0)
   &lt;CounterButton label="增加" &#64;increment="count += $event" /&gt;
 &lt;/template&gt;</code></pre>
 <p>Props 是唯讀輸入，不要在子元件直接修改。事件名稱可用小寫加連字號，例如 <code>update-value</code>。使用 <code>v-model</code> 時，Vue 3 元件慣例是 <code>modelValue</code> prop 搭配 <code>update:modelValue</code> 事件。</p>
+<p>Props 可宣告型別、是否必填、預設值與 validator，讓元件契約更清楚；若預設值是物件或陣列，請提供會回傳新值的函式。父元件模板慣用 kebab-case（例如 <code>:user-name</code>），子元件在 JavaScript 中使用 camelCase（<code>userName</code>）。Emits 也可宣告允許的事件，事件 payload 由父元件監聽器接收。</p>
 <h3>其他元件溝通方式</h3>
 <ul><li>父子關係：props 與 emits。</li><li>深層共享資料：依需求使用 provide/inject。</li><li>跨頁或多個不相關元件共用狀態：使用 Pinia（第 8 章）。</li></ul>
 <p>避免以全域事件總線或直接存取父子元件實例作為預設方案，因為資料來源與更新關係會變得不清楚。</p>
+<p>需要依狀態切換元件時，可用動態元件 <code>&lt;component :is="activeComponent" /&gt;</code>，其中 <code>activeComponent</code> 是已匯入的元件。HTML 字串不會因為放進 <code>v-html</code> 就變成 Vue 元件；不要編譯或掛載不可信字串。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 04：元件、Props 與 Emits"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue 3 單檔元件、props 與 emits 建立清晰的父子元件資料流。"; await base.SetParametersAsync(ParameterView.Empty); } }

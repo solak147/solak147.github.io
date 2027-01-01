@@ -6,6 +6,7 @@
 <p>元件從建立、掛載、更新到卸載會經過生命週期。Composition API 以函式註冊需要的階段；一般資料準備可直接放在 setup，不必再找 Options API 的 created。</p>
 <h3>常用生命週期</h3>
 <ul><li><code>onMounted</code>：DOM 已掛載，適合啟動需操作 DOM 的程式或第三方套件。</li><li><code>onUpdated</code>：元件因響應式資料更新後完成畫面更新。</li><li><code>onUnmounted</code>：清除計時器、事件監聽與外部訂閱。</li></ul>
+<p>另有 <code>onBeforeMount</code>、<code>onBeforeUpdate</code> 與 <code>onBeforeUnmount</code>，分別在掛載、更新與卸載前執行。setup 本身已涵蓋 Options API 的 <code>beforeCreate</code>/<code>created</code> 階段，通常不需要另外註冊對應 hook。</p>
 <pre><code class="javascript">import { onMounted, onUnmounted } from 'vue'
 
 let timer
