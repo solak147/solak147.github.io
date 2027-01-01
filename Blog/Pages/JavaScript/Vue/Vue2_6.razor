@@ -1,0 +1,23 @@
+@page "/vue2-6"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 06：Vue Router 3</h1>
+<h2><b>06｜Vue Router 3</b></h2>
+<p>Vue Router 3 是 Vue 2 專案常見的路由版本。它讓網址對應元件，支援參數、巢狀路由與導覽守衛。</p>
+<pre><code class="bash">npm install vue-router&#64;3</code></pre>
+<pre><code class="javascript">import Vue from 'vue'
+import Router from 'vue-router'
+import Home from './views/Home.vue'
+
+Vue.use(Router)
+
+export default new Router({
+  mode: 'history',
+  routes: [
+    { path: '/', component: Home },
+    { path: '/users/:id', component: () =&gt; import('./views/User.vue') }
+  ]
+})</code></pre>
+<p>根元件模板使用 <code>&lt;router-link to="/"&gt;</code> 導覽、<code>&lt;router-view&gt;</code> 顯示匹配頁面；頁面內用 <code>this.$route.params.id</code> 讀取參數，或用 <code>this.$router.push('/')</code> 程式導覽。</p>
+<p>History 模式需要網站伺服器把未知路徑回退到 <code>index.html</code>，否則直接重整子路徑會 404。Vue 3 專案使用 Vue Router 4，設定方式有差異。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 06：Vue Router 3"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue Router 3 設定 Vue 2 路由、參數、導覽與 History 模式。"; await base.SetParametersAsync(ParameterView.Empty); } }

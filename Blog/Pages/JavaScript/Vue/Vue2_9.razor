@@ -1,0 +1,16 @@
+@page "/vue2-9"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 09：Vue 2 到 Vue 3 遷移對照</h1>
+<h2><b>09｜Vue 2 到 Vue 3 遷移對照</b></h2>
+<p>Vue 2 與 Vue 3 共用許多模板概念，但根實例、響應式、生命週期、元件 v-model 與周邊套件有主要版本差異。遷移前請閱讀 <a href="https://v3-migration.vuejs.org/" target="_blank" rel="noopener noreferrer">Vue 3 官方遷移指南</a>，並確認套件相容性。</p>
+<ul>
+  <li>根實例：Vue 2 的 <code>new Vue({ ... }).$mount('#app')</code> → Vue 3 的 <code>createApp(App).mount('#app')</code>。</li>
+  <li>響應式：Vue 2 對新增物件屬性與陣列索引有偵測限制；Vue 3 使用 Proxy。</li>
+  <li>生命週期：<code>beforeDestroy/destroyed</code> → <code>beforeUnmount/unmounted</code>。</li>
+  <li>元件 <code>v-model</code>：Vue 2 預設 <code>value/input</code>；Vue 3 預設 <code>modelValue/update:modelValue</code>。</li>
+  <li>Filters：Vue 2 有模板 Filter；Vue 3 移除，改用 computed 或函式。</li>
+  <li>生態套件：Vue Router 3 → 4；Vuex 3 → 4，Vue 3 新專案可考慮 Pinia。</li>
+</ul>
+<p>遷移建議先盤點元件與套件，逐項處理官方遷移指南列出的 breaking changes，再跑既有測試與主要使用流程。不要只替換 Vue 核心版本就假設所有插件都相容。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 09：Vue 2 到 Vue 3 遷移對照"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "整理 Vue 2 到 Vue 3 的實例、響應式、生命週期、v-model、Filter 與套件差異。"; await base.SetParametersAsync(ParameterView.Empty); } }

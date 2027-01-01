@@ -1,0 +1,27 @@
+@page "/vue2-4"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 04：元件、Props、Events 與 Slots</h1>
+<h2><b>04｜元件、Props、Events 與 Slots</b></h2>
+<p>Vue 2 元件的資料由父傳子用 props，子通知父層用自訂事件。每個元件的 <code>data</code> 必須是函式，讓不同實例取得獨立狀態。</p>
+<pre><code class="javascript">Vue.component('counter-button', {
+  props: { label: { type: String, required: true } },
+  data() { return { count: 0 } },
+  template: '&lt;button &#64;click="count++"&gt;{{ label }} {{ count }}&lt;/button&gt;'
+})</code></pre>
+<pre><code class="html">&lt;counter-button label="已點擊"&gt;&lt;/counter-button&gt;</code></pre>
+<p>Props 是單向輸入，不要直接改 props。子元件使用 <code>this.$emit('save', payload)</code> 發出事件，父元件以 <code>&#64;save="handleSave"</code> 接收。Vue 2 元件 <code>v-model</code> 預設使用 <code>value</code> prop 與 <code>input</code> event。</p>
+<h3>Slots 傳入模板內容</h3>
+<pre><code class="html">&lt;!-- card 元件 --&gt;
+&lt;section class="card"&gt;
+  &lt;header&gt;&lt;slot name="header"&gt;預設標題&lt;/slot&gt;&lt;/header&gt;
+  &lt;slot&gt;預設內容&lt;/slot&gt;
+&lt;/section&gt;
+
+&lt;!-- 使用元件 --&gt;
+&lt;card&gt;
+  &lt;template slot="header"&gt;通知&lt;/template&gt;
+  &lt;p&gt;有一則新訊息。&lt;/p&gt;
+&lt;/card&gt;</code></pre>
+<p>Vue 2.6 以上可用 <code>v-slot</code>（縮寫 <code>#</code>）撰寫具名與 scoped slots；Vue 2.7 的語法與 Vue 3 更接近。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 04：元件、Props、Events 與 Slots"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "學習 Vue 2 元件註冊、Props 單向資料流、自訂事件、元件 v-model 與 Slots。"; await base.SetParametersAsync(ParameterView.Empty); } }

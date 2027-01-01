@@ -1,0 +1,27 @@
+@page "/vue2-3"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 03：資料、Computed、Watch 與生命週期</h1>
+<h2><b>03｜資料、Computed、Watch 與生命週期</b></h2>
+<p>Options API 依功能把狀態放在 <code>data</code>、事件處理放在 <code>methods</code>、衍生值放在 <code>computed</code>，副作用放在 <code>watch</code>。</p>
+<pre><code class="javascript">new Vue({
+  data() {
+    return { firstName: 'Mina', lastName: 'Lin' }
+  },
+  computed: {
+    fullName() { return `${this.firstName} ${this.lastName}` }
+  },
+  methods: {
+    rename(name) { this.firstName = name }
+  },
+  watch: {
+    firstName(newName, oldName) {
+      console.log(oldName, '→', newName)
+    }
+  }
+})</code></pre>
+<p>Computed 會快取依賴值未變的結果，適合衍生資料；watch 適合呼叫 API 等副作用。不要用 watch 重複維護本來可由 computed 推導的值。</p>
+<h3>Options API 生命週期</h3>
+<ul><li><code>beforeCreate</code>/<code>created</code>：實例初始化前後；created 可讀取資料，但 DOM 尚未掛載。</li><li><code>beforeMount</code>/<code>mounted</code>：掛載前後；DOM 操作通常放 mounted。</li><li><code>beforeUpdate</code>/<code>updated</code>：資料變動導致畫面更新前後。</li><li><code>beforeDestroy</code>/<code>destroyed</code>：Vue 2 卸載前後；在 beforeDestroy 清理計時器與外部監聽。</li></ul>
+<p>Vue 3 將最後兩個名稱改為 <code>beforeUnmount</code>/<code>unmounted</code>；Composition API 對應使用 <code>onMounted</code> 等 hooks。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 03：資料、Computed、Watch 與生命週期"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "掌握 Vue 2 Options API 的 data、methods、computed、watch 與生命週期。"; await base.SetParametersAsync(ParameterView.Empty); } }

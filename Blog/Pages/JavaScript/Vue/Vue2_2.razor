@@ -1,0 +1,22 @@
+@page "/vue2-2"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 02：模板、指令與表單</h1>
+<h2><b>02｜模板、指令與表單</b></h2>
+<p>Vue 2 模板以插值顯示資料，再用指令綁定屬性、事件與條件。事件的 <code>&#64;</code> 是 <code>v-on:</code> 縮寫，屬性前的 <code>:</code> 是 <code>v-bind:</code> 縮寫。</p>
+<pre><code class="html">&lt;div id="app"&gt;
+  &lt;p :class="{ active: isActive }"&gt;{{ title }}&lt;/p&gt;
+  &lt;button &#64;click="isActive = !isActive"&gt;切換&lt;/button&gt;
+  &lt;p v-if="isActive"&gt;目前啟用&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li v-for="item in items" :key="item.id"&gt;{{ item.name }}&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;input v-model.trim="title" /&gt;
+&lt;/div&gt;</code></pre>
+<p>常見指令有 <code>v-if</code>/<code>v-else</code>、<code>v-show</code>、<code>v-for</code>、<code>v-bind</code>、<code>v-on</code> 與 <code>v-model</code>。列表請使用穩定且唯一的 <code>key</code>。</p>
+<h3>Vue 2 Filter</h3>
+<p>Vue 2 支援模板 Filter，適合簡單顯示格式；Filter 不會改動原始資料：</p>
+<pre><code class="javascript">Vue.filter('upper', value =&gt; String(value).toUpperCase())</code></pre>
+<pre><code class="html">&lt;p&gt;{{ title | upper }}&lt;/p&gt;</code></pre>
+<p>Filter 已在 Vue 3 移除，遷移時改用 computed 或函式。表單的 checkbox、radio、select 也可使用 <code>v-model</code>；不同欄位的綁定值型別依控制項而定。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 02：模板、指令與表單"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "學習 Vue 2 插值、資料綁定、事件、條件、列表、表單與 Filter。"; await base.SetParametersAsync(ParameterView.Empty); } }

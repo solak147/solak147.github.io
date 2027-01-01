@@ -1,0 +1,22 @@
+@page "/vue2-1"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 01：版本定位與專案入門</h1>
+<h2><b>01｜版本定位與專案入門</b></h2>
+<p><b>這套章節用於閱讀與維護既有 Vue 2 專案。</b>Vue 2 已於 2023 年 12 月 31 日停止官方維護，不再收到官方更新或修正；新專案請使用 Vue 3。可先閱讀 <a href="https://v2.vuejs.org/eol/" target="_blank" rel="noopener noreferrer">Vue 2 官方 EOL 說明</a>。</p>
+<p>最後的 Vue 2 minor 版本是 2.7.16。維護舊專案時先檢查 <code>package.json</code> 與 lockfile，確認 Vue、Vue Router 和 Vuex 的既有版本，不要直接升級主要版本。本系列以 Options API 為主；Vue 2.7 另有部分 Composition API 支援，但不影響本系列基本寫法。</p>
+<h3>最小範例</h3>
+<p>以下 CDN 範例適合快速理解 Vue 實例與資料綁定；正式專案應沿用既有打包工具與鎖定版本。</p>
+<pre><code class="html">&lt;div id="app"&gt;
+  &lt;h1&gt;{{ message }}&lt;/h1&gt;
+  &lt;button &#64;click="message = 'Hello Vue 2.7'"&gt;更新&lt;/button&gt;
+&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/vue&#64;2.7.16/dist/vue.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  data: { message: 'Hello Vue 2!' }
+})
+&lt;/script&gt;</code></pre>
+<p><code>new Vue()</code> 建立根實例，<code>el</code> 指定掛載元素，<code>data</code> 提供模板使用的狀態。接下來各章使用單檔元件和 Options API 的常見寫法。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 01：版本定位與專案入門"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "Vue 2 維護舊專案入門，介紹 EOL、版本鎖定與第一個 Vue 實例。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -1,0 +1,33 @@
+@page "/vue2-8"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 08：API 與 Axios</h1>
+<h2><b>08｜API 與 Axios</b></h2>
+<p>Axios 是 Promise 型 HTTP client。Vue 2 元件可在生命週期或使用者操作中呼叫 API，並明確處理載入、成功與錯誤狀態。</p>
+<pre><code class="bash">npm install axios</code></pre>
+<pre><code class="javascript">import axios from 'axios'
+
+const api = axios.create({
+  baseURL: '/api',
+  timeout: 10000
+})
+
+export default {
+  data() {
+    return { posts: [], loading: false, error: '' }
+  },
+  async mounted() {
+    this.loading = true
+    try {
+      const response = await api.get('/posts')
+      this.posts = response.data
+    } catch (error) {
+      this.error = '資料讀取失敗'
+    } finally {
+      this.loading = false
+    }
+  }
+}</code></pre>
+<p>把 <code>axios.create()</code> 的回傳值存入 instance，之後透過該 instance 設定 request/response interceptors，才能集中處理共用標頭或錯誤。前端的 baseURL 與 token 不是安全邊界；授權仍須由伺服器驗證。</p>
+<p>Vue 3 也能使用 Axios，但不必為了請求 API 一定安裝它；瀏覽器內建的 fetch 也可完成常見需求。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 08：API 與 Axios"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "在 Vue 2 中使用 Axios instance 呼叫 API，並處理載入、成功與錯誤狀態。"; await base.SetParametersAsync(ParameterView.Empty); } }

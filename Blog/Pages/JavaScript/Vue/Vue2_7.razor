@@ -1,0 +1,28 @@
+@page "/vue2-7"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 07：Vuex 3 狀態管理</h1>
+<h2><b>07｜Vuex 3 狀態管理</b></h2>
+<p>多個互不相鄰的元件要共享狀態時，可使用 Vuex 3。Vuex 將狀態、衍生值與更新流程集中在 store，並由 Vue Devtools 追蹤 mutations。</p>
+<pre><code class="bash">npm install vuex&#64;3</code></pre>
+<pre><code class="javascript">import Vue from 'vue'
+import Vuex from 'vuex'
+Vue.use(Vuex)
+
+export default new Vuex.Store({
+  state: { count: 0 },
+  getters: { doubled: state =&gt; state.count * 2 },
+  mutations: {
+    increment(state) { state.count++ }
+  },
+  actions: {
+    incrementLater({ commit }) {
+      return new Promise(resolve =&gt; {
+        setTimeout(() =&gt; { commit('increment'); resolve() }, 300)
+      })
+    }
+  }
+})</code></pre>
+<p>Mutation 是同步修改 state 的唯一慣例入口；Action 負責非同步工作並呼叫 <code>commit</code>。在根 Vue 實例傳入 <code>store</code> 後，元件可用 <code>this.$store.state.count</code>、<code>commit</code> 與 <code>dispatch</code>。</p>
+<p>大型 Vuex store 可拆成 modules，並以 namespace 區隔名稱。Vue 3 新專案通常使用 Pinia；它沒有 Vuex 的 mutations 層，並以多個 store 組織功能。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 07：Vuex 3 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "理解 Vuex 3 的 state、getters、mutations、actions 與 modules。"; await base.SetParametersAsync(ParameterView.Empty); } }

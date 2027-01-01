@@ -1,0 +1,24 @@
+@page "/vue2-5"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 05：Vue 2 響應式限制</h1>
+<h2><b>05｜Vue 2 響應式限制</b></h2>
+<p>Vue 2 使用 <code>Object.defineProperty</code> 建立響應式追蹤。它會觀察既有物件屬性與巢狀資料，但無法自動偵測新增／刪除屬性、以索引直接設定陣列項目，或直接設定陣列長度。</p>
+<pre><code class="javascript">data() {
+  return {
+    user: { name: 'Mina' },
+    items: ['a', 'b', 'c']
+  }
+}</code></pre>
+<pre><code class="javascript">// 新增屬性：使用 Vue.set 或 this.$set
+this.$set(this.user, 'role', 'editor')
+
+// 刪除屬性
+this.$delete(this.user, 'role')
+
+// 修改陣列指定位置：使用 splice
+this.items.splice(0, 1, 'updated')
+
+// 不要用 this.items[0] = 'updated' 或直接改 length</code></pre>
+<p>替換整個物件或陣列也會觸發更新，例如 <code>this.items = [...this.items, 'new']</code>。這些限制是 Vue 2 的觀察機制細節；Vue 3 使用 Proxy，對新增、刪除與陣列索引操作有更完整的追蹤。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 05：Vue 2 響應式限制"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "說明 Vue 2 Object.defineProperty 響應式限制，以及物件與陣列的正確更新方式。"; await base.SetParametersAsync(ParameterView.Empty); } }
