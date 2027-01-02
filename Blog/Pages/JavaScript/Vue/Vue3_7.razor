@@ -32,6 +32,7 @@ createApp(App).use(router).mount('#app')</code></pre>
   &lt;RouterLink to="/about"&gt;關於&lt;/RouterLink&gt;
 &lt;/nav&gt;
 &lt;RouterView /&gt;</code></pre>
-<p><code>RouterLink</code> 進行客戶端導覽，<code>RouterView</code> 顯示目前匹配的頁面。參數可用 <code>useRoute().params.id</code> 讀取；程式導覽則用 <code>useRouter().push('/about')</code>。</p>
-<p>使用 History 模式部署時，主機需要把未知路徑回退到 <code>index.html</code>，否則直接重新整理子路徑會 404。若主機無法設定回退，可評估 hash 模式。</p>
+<p><code>RouterLink</code> 進行客戶端導覽，<code>RouterView</code> 顯示目前匹配的頁面。參數可用 <code>useRoute().params.id</code>（查詢字串用 <code>query</code>）讀取；程式導覽則用 <code>useRouter().push('/about')</code>，也可搭配命名路由 <code>name</code> 與 <code>props: true</code> 把參數直接當元件 props 傳入。</p>
+<p><b>常見踩雷：</b>從 <code>/users/1</code> 切到 <code>/users/2</code> 時，Vue Router 會重用同一個元件實例，<b>不會重新觸發 <code>onMounted</code></b>。請改用 <code>watch(() =&gt; route.params.id, loadUser, { immediate: true })</code> 或 <code>onBeforeRouteUpdate</code> 載入新資料。</p>
+<p>使用 History 模式部署時，主機需要把未知路徑回退到 <code>index.html</code>，否則直接重新整理子路徑會 404。若主機無法設定回退，可評估 hash 模式；詳見 <a href="/vue3-16">16｜Vite 設定、環境變數與部署</a>。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 07：Vue Router 路由"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "安裝並設定 Vue Router，使用 RouterLink、RouterView、路由參數與 History 模式。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -43,4 +43,11 @@ const cart = useCartStore()
 <p>Pinia 沒有 Vuex 必須透過 mutation 修改狀態的限制。若要解構 store 的響應式 state/getter，可使用 <code>storeToRefs</code>；action 可直接從 store 解構。</p>
 <p>大型應用可按功能拆成多個 store，例如帳號、購物車與設定；store 本身就是可獨立使用的模組，不必先建立單一龐大 store。若要跨重新整理保留狀態，可另加持久化插件並只保存必要欄位；不要把密碼、私密金鑰或不該長期保留的憑證存入瀏覽器儲存空間。</p>
 <p>Pinia action 可直接執行非同步工作，例如先向 API 取資料，再更新 store state。這把 Vuex 中常見的「Action 處理非同步、Mutation 同步修改」流程簡化成 action 函式。</p>
+<h3>Option Store 對照與常見踩雷</h3>
+<ul>
+  <li><strong>兩種寫法</strong>：除了上述 Setup Store，實務專案也常見 Option Store（傳入 <code>{ state, getters, actions }</code> 物件，結構接近 Options API）。</li>
+  <li><strong><code>$reset()</code> 差異</strong>：Option Store 內建 <code>store.$reset()</code> 可重設狀態；<b>Setup Store 不內建 <code>$reset()</code></b>，需要時請自行定義函式並回傳。</li>
+  <li><strong>批次更新與監聽</strong>：可用 <code>store.$patch({ ... })</code> 批次更新欄位，或用 <code>store.$subscribe()</code> 監聽變化（例如同步到 localStorage）。</li>
+  <li><strong>元件外使用 Store</strong>：在 Router 導覽守衛或 Axios 攔截器使用 store 時，應在函式執行當下呼叫 <code>useAuthStore()</code>，不要在 <code>app.use(createPinia())</code> 之前於模組頂層直接呼叫。</li>
+</ul>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 08：Pinia 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Pinia 定義共享狀態、衍生值與 actions，並安裝到 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }

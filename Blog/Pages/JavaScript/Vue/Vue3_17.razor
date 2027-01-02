@@ -1,0 +1,46 @@
+@page "/vue3-17"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 17：錯誤處理與 Vue Devtools 除錯</h1>
+<h2><b>17｜錯誤處理與 Vue Devtools 除錯</b></h2>
+<p>實務應用除了正常流程，也需要能捕捉元件渲染錯誤、非同步例外，並快速排查響應式與狀態問題。Vue 提供全域與元件層級的錯誤捕捉機制，搭配官方 Devtools 可以大幅縮短除錯時間。</p>
+<h3>全域錯誤處理：app.config.errorHandler</h3>
+<pre><code class="javascript">// src/main.js
+import { createApp } from 'vue'
+import App from './App.vue'
+
+const app = createApp(App)
+
+app.config.errorHandler = (err, instance, info) =&gt; {
+  console.error('[Vue Error]', info, err)
+  // 可在此上報至監控服務（例如 Sentry），但不要包含敏感資料
+}
+
+app.mount('#app')</code></pre>
+<p><code>errorHandler</code> 會接收渲染函式、生命週期 hook、事件處理器與 watcher 拋出的未捕捉錯誤；<code>info</code> 會標明錯誤來源（例如 <code>mounted hook</code>）。尚未掛載或非 Vue 控制的非同步錯誤仍需配合 <code>window.addEventListener('unhandledrejection', ...)</code>。</p>
+<h3>元件錯誤邊界：onErrorCaptured</h3>
+<pre><code class="html">&lt;script setup&gt;
+import { onErrorCaptured, ref } from 'vue'
+
+const errorMessage = ref('')
+
+onErrorCaptured((err) =&gt; {
+  errorMessage.value = err instanceof Error ? err.message : '區塊載入失敗'
+  return false // 阻止錯誤繼續往父層與全域 handler 傳播
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p v-if="errorMessage" role="alert"&gt;{{ errorMessage }}&lt;/p&gt;
+  &lt;slot v-else /&gt;
+&lt;/template&gt;</code></pre>
+<p>把容易失敗的子區塊包在錯誤邊界元件內，就能在局部顯示友善替代畫面，避免整個頁面一起白屏。若希望同時保留全域上報，就不要回傳 <code>false</code>。</p>
+<h3>Vue Devtools 常用除錯流程</h3>
+<ul>
+  <li><strong>Components 面板</strong>：檢查元件樹、props、emits、setup 狀態與 computed 值；也可直接修改狀態測試 UI 反應。</li>
+  <li><strong>Pinia 面板</strong>：查看各 store 目前 state、getters 與時間軸上的狀態變化，確認是哪個頁面或 action 改了資料。</li>
+  <li><strong>Router 面板</strong>：檢視目前匹配的路由紀錄、<code>params</code>、<code>query</code> 與 <code>meta</code>，排查導覽守衛轉址問題。</li>
+  <li><strong>Timeline / Performance</strong>：追蹤頻繁觸發的元件重渲染與事件，搭配 <a href="/vue3-13">13｜效能與非同步元件</a> 定位真正的瓶頸。</li>
+</ul>
+<p>排查「畫面沒更新」時，依序檢查：是否解構了 <code>reactive</code> 或 Pinia store 而漏用 <code>toRefs</code> / <code>storeToRefs</code>、是否誤改了 <code>shallowRef</code> 內部欄位、或條件渲染導致 DOM ref 仍為 <code>null</code>。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 17：錯誤處理與 Vue Devtools 除錯"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "說明 Vue 3 的 app.config.errorHandler、onErrorCaptured 錯誤邊界與 Vue Devtools 常用除錯技巧。"; await base.SetParametersAsync(ParameterView.Empty); } }

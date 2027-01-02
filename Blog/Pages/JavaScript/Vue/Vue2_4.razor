@@ -10,7 +10,7 @@
   template: '&lt;button &#64;click="count++"&gt;{{ label }} {{ count }}&lt;/button&gt;'
 })</code></pre>
 <pre><code class="html">&lt;counter-button label="已點擊"&gt;&lt;/counter-button&gt;</code></pre>
-<p>Props 是單向輸入，不要直接改 props。子元件使用 <code>this.$emit('save', payload)</code> 發出事件，父元件以 <code>&#64;save="handleSave"</code> 接收。Vue 2 元件 <code>v-model</code> 預設使用 <code>value</code> prop 與 <code>input</code> event。</p>
+<p>Props 是單向輸入，不要直接改 props。子元件使用 <code>this.$emit('save', payload)</code> 發出事件，父元件以 <code>&#64;save="handleSave"</code> 接收。Vue 2 元件 <code>v-model</code> 預設使用 <code>value</code> prop 與 <code>input</code> event；若要自訂名稱可加上 <code>model: { prop: 'checked', event: 'change' }</code>。多個「類雙向綁定」常見 <code>.sync</code> 寫法，詳見 <a href="/vue2-10">10｜舊專案常見寫法</a>。</p>
 <h3>Slots 傳入模板內容</h3>
 <pre><code class="html">&lt;!-- card 元件 --&gt;
 &lt;section class="card"&gt;
@@ -24,4 +24,10 @@
   &lt;p&gt;有一則新訊息。&lt;/p&gt;
 &lt;/card&gt;</code></pre>
 <p>Vue 2.6 以上可用 <code>v-slot</code>（縮寫 <code>#</code>）撰寫具名與 scoped slots；Vue 2.7 的語法與 Vue 3 更接近。</p>
+<h3>其他舊專案常見機制</h3>
+<ul>
+  <li><strong><code>$attrs</code> 與 <code>$listeners</code></strong>：做二次封裝元件時常用 <code>v-bind="$attrs"</code> 透傳未宣告屬性、<code>v-on="$listeners"</code> 透傳事件（Vue 3 已將 <code>$listeners</code> 併入 <code>$attrs</code>）。</li>
+  <li><strong><code>provide / inject</code></strong>：可用於深層傳遞依賴，但提醒 Vue 2 預設<b>不是響應式</b>的（除非傳入整個可變物件或函式）。</li>
+  <li><strong><code>&lt;keep-alive&gt;</code></strong>：後台分頁切換常用來快取元件，搭配 <code>activated</code> / <code>deactivated</code> hook 處理重新顯示時的重新整理。</li>
+</ul>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 04：元件、Props、Events 與 Slots"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "學習 Vue 2 元件註冊、Props 單向資料流、自訂事件、元件 v-model 與 Slots。"; await base.SetParametersAsync(ParameterView.Empty); } }

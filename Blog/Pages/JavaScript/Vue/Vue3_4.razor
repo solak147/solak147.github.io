@@ -42,7 +42,17 @@ const model = defineModel({ type: String, required: true })
 
 &lt;!-- Parent.vue --&gt;
 &lt;TextField v-model="message" /&gt;</code></pre>
-<p>Vue 3.4 以前可明確宣告 <code>modelValue</code> prop 與 <code>update:modelValue</code> emit；這正是元件 v-model 背後的資料流。</p>
+<p>Vue 3.4 以前可明確宣告 <code>modelValue</code> prop 與 <code>update:modelValue</code> emit；這正是元件 v-model 背後的資料流。需要多個雙向綁定時，可用具名參數（例如 <code>const title = defineModel('title')</code> 搭配 <code>v-model:title="postTitle"</code>）。Vue 3.5 以上也支援直接解構 <code>defineProps</code> 並保留響應性（如 <code>const { label = '預設' } = defineProps(['label'])</code>）。</p>
+<h3>Fallthrough Attributes（$attrs）與二次封裝</h3>
+<p>父元件傳入但子元件未在 <code>defineProps</code> 宣告的屬性（如 <code>class</code>、<code>placeholder</code>、<code>aria-*</code> 或事件），預設會自動透傳到子元件的單一根元素。若根元素外層有包裝標籤，想把屬性轉給內層 <code>&lt;input&gt;</code>，可關閉自動繼承並手動綁定 <code>$attrs</code>：</p>
+<pre><code class="html">&lt;script setup&gt;
+defineOptions({ inheritAttrs: false })
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class="field-wrapper"&gt;
+    &lt;input v-bind="$attrs" /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
 <h3>其他元件溝通方式</h3>
 <ul><li>父子關係：props 與 emits。</li><li>深層共享資料：依需求使用 provide/inject。</li><li>跨頁或多個不相關元件共用狀態：使用 Pinia（第 8 章）。</li></ul>
 <p>避免以全域事件總線或直接存取父子元件實例作為預設方案，因為資料來源與更新關係會變得不清楚。</p>
@@ -60,7 +70,7 @@ const model = defineModel({ type: String, required: true })
   &lt;template #header&gt;今日提醒&lt;/template&gt;
   &lt;p&gt;記得完成練習。&lt;/p&gt;
 &lt;/BaseCard&gt;</code></pre>
-<p>若子元件要把資料交給 slot 內容，使用 scoped slot，例如 <code>&lt;slot :item="item" /&gt;</code>，父元件以 <code>&lt;template #default="{ item }"&gt;</code> 接收。</p>
+<p>若子元件要把資料交給 slot 內容，使用 scoped slot，例如 <code>&lt;slot :item="item" /&gt;</code>，父元件以 <code>&lt;template #default="{ item }"&gt;</code> 接收。渲染可選區塊時可用 <code>&lt;header v-if="$slots.header"&gt;</code> 避免沒傳入內容時留下空標籤。</p>
 <h3>provide / inject：跨層傳遞</h3>
 <p>當深層子孫都需要同一份資料，不想逐層轉傳 props，可用 provide/inject。提供 ref 時，注入端也能保有響應性：</p>
 <pre><code class="javascript">// 祖先元件

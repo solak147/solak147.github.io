@@ -24,4 +24,16 @@
 })</code></pre>
 <p>在路由設定加入 <code>meta: { requiresAuth: true }</code>，守衛就能共用檢查邏輯。沒有回傳值代表放行；回傳路由位置會改走新目標。前端守衛只負責導覽體驗，API 與後端仍必須自行驗證權限。</p>
 <p>路由元件使用動態 import 後會形成分割區塊，瀏覽器需要時才載入。守衛也可定義在單一路由或元件內；全域守衛適合共通規則，避免把所有頁面流程塞進同一段程式。</p>
+<h3>404 萬用路由、重導向與捲動行為</h3>
+<pre><code class="javascript">const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/home', redirect: '/' },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView }
+  ],
+  scrollBehavior(to, from, savedPosition) {
+    return savedPosition ?? { top: 0 }
+  }
+})</code></pre>
+<p>Vue Router 4 不再支援 Vue Router 3 的 <code>path: '*'</code>，必須改用 <code>/:pathMatch(.*)*</code> 捕捉未匹配網址。搭配 <code>scrollBehavior</code> 可在返回上一頁時恢復捲動位置，其餘導覽自動回到頂端。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 10：進階路由與導覽守衛"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue Router 巢狀路由、延遲載入與導覽守衛組織大型 Vue 3 應用。"; await base.SetParametersAsync(ParameterView.Empty); } }

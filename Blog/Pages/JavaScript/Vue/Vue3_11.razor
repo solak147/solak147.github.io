@@ -29,4 +29,6 @@
   &lt;component :is="activeTab" /&gt;
 &lt;/KeepAlive&gt;</code></pre>
 <p>動態元件切走時預設會卸載；KeepAlive 會快取最近使用的元件實例，切回時保留內部狀態。需要在快取切換時執行工作，可用 <code>onActivated</code> 與 <code>onDeactivated</code>；快取有上限時使用 <code>max</code> 控制。</p>
+<h3>Suspense（實驗性）：協調非同步依賴</h3>
+<p>Vue 3 另外提供內建 <code>&lt;Suspense&gt;</code>，用來在子樹中的 <code>async setup</code> 或非同步元件尚未就緒時統一顯示 <code>#fallback</code> 載入畫面。不過官方仍標註為實驗性功能，正式專案建議搭配錯誤邊界（見 <a href="/vue3-17">17｜錯誤處理與 Vue Devtools 除錯</a>），並留意未來 API 調整可能。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 11：Transition、Teleport 與 KeepAlive"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue 內建 Transition、TransitionGroup、Teleport 與 KeepAlive 增強介面行為。"; await base.SetParametersAsync(ParameterView.Empty); } }

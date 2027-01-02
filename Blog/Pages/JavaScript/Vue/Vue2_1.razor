@@ -19,4 +19,9 @@ new Vue({
 })
 &lt;/script&gt;</code></pre>
 <p><code>new Vue()</code> 建立根實例，<code>el</code> 指定掛載元素，<code>data</code> 提供模板使用的狀態。接下來各章使用單檔元件和 Options API 的常見寫法。</p>
+<h3>Vue CLI 舊專案維護常見痛點</h3>
+<ul>
+  <li><strong>設定檔與環境變數</strong>：Vue CLI（Webpack）專案通常透過 <code>vue.config.js</code> 設定 <code>publicPath</code> 與 <code>devServer.proxy</code>；前端環境變數必須以 <code>VUE_APP_</code> 開頭，並用 <code>process.env.VUE_APP_*</code> 讀取。</li>
+  <li><strong>Node.js 版本相容</strong>：舊專案常卡在舊版 Webpack 或 <code>node-sass</code>。請先查 <code>.nvmrc</code> / <code>engines</code> 使用相容 Node 版本；若暫時只能用較新 Node 啟動 Webpack 4，常見暫解是設定 <code>NODE_OPTIONS=--openssl-legacy-provider</code>。</li>
+</ul>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 01：版本定位與專案入門"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "Vue 2 維護舊專案入門，介紹 EOL、版本鎖定與第一個 Vue 實例。"; await base.SetParametersAsync(ParameterView.Empty); } }

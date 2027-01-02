@@ -20,5 +20,5 @@ const rows = shallowRef(largeRows)
 // 以新陣列取代根值，會觸發更新
 rows.value = [...rows.value, newRow]
 // shallowRef 不追蹤巢狀欄位的原地修改</code></pre>
-<p><code>shallowRef</code> 只追蹤根值，適合大型、以不可變方式更新的資料。一般表單與小型物件仍使用 <code>ref</code>/<code>reactive</code> 即可。</p>
+<p><code>shallowRef</code> 只追蹤根值，適合大型、以不可變方式更新的資料。若要對物件只追蹤第一層屬性，可使用 <code>shallowReactive</code>；若第三方實例（例如圖表、地圖物件或元件定義）完全不該被 Proxy 包裝，請用 <code>markRaw()</code> 標記，避免多餘的響應式開銷。一般表單與小型物件仍使用 <code>ref</code>/<code>reactive</code> 即可。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 13：效能與非同步元件"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "透過非同步元件、v-once、v-memo、虛擬列表與 shallowRef 處理 Vue 3 效能需求。"; await base.SetParametersAsync(ParameterView.Empty); } }

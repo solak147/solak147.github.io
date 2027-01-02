@@ -29,4 +29,15 @@ h1 { color: #42b883; }
 <h3>專案結構</h3>
 <ul><li><code>src/main.js</code>：建立 Vue App、安裝全域插件並掛載。</li><li><code>src/App.vue</code>：應用程式根元件。</li><li><code>src/components/</code>：可重用的介面元件。</li><li><code>public/</code>：不經打包處理、以固定路徑提供的靜態檔案。</li></ul>
 <p>入口通常會呼叫 <code>createApp(App).mount('#app')</code>。元件內的資料與事件在下一章開始使用。</p>
+<h3>&lt;style scoped&gt; 進階選擇器</h3>
+<p><code>scoped</code> 會為樣式加上元件專屬屬性避免外洩。需要影響子元件或動態樣式時，Vue 3 提供以下寫法：</p>
+<ul>
+  <li><code>:deep(.child)</code>：穿透影響子元件內部 DOM（取代 Vue 2 的 <code>&gt;&gt;&gt;</code> 與 <code>/deep/</code>）。</li>
+  <li><code>:slotted(.item)</code>：針對透過 <code>&lt;slot&gt;</code> 傳入的內容套用樣式。</li>
+  <li><code>:global(.modal)</code>：在 scoped 區塊中宣告全域樣式。</li>
+  <li>CSS <code>v-bind(color)</code>：把腳本中的響應式變數直接綁定到 CSS 屬性值。</li>
+</ul>
+<pre><code class="html">&lt;style scoped&gt;
+.wrapper :deep(.input) { border-color: v-bind(borderColor); }
+&lt;/style&gt;</code></pre>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 01：認識 Vue 3 與建立專案"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "從 Vue 3 與 Vite 專案建立開始，認識單檔元件和基本專案結構。"; await base.SetParametersAsync(ParameterView.Empty); } }

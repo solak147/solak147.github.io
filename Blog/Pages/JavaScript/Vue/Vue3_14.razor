@@ -29,5 +29,19 @@ describe('Counter', () =&gt; {
     expect(wrapper.get('p').text()).toBe('1')
   })
 })</code></pre>
-<p>除了元件，也可單獨測試 composable 與一般函式。測試 Pinia 或 Router 時，透過 mount options 安裝對應 plugin；網路請求則以 mock 控制回應。元件測試不取代端對端測試，但能快速驗證主要互動。</p>
+<p>除了元件，也可單獨測試 composable 與一般函式。實務上常會傳入 <code>props</code>、<code>slots</code>，並檢查 <code>emitted()</code> 事件輸出；遇到非同步更新時可搭配 <code>flushPromises()</code>：</p>
+<pre><code class="javascript">import { flushPromises, mount } from '&#64;vue/test-utils'
+import { createTestingPinia } from '&#64;pinia/testing'
+
+const wrapper = mount(SaveButton, {
+  props: { label: '儲存' },
+  slots: { default: '確認' },
+  global: {
+    plugins: [createTestingPinia()] // 若元件使用 Pinia
+  }
+})
+await wrapper.get('button').trigger('click')
+await flushPromises()
+expect(wrapper.emitted('save')).toHaveLength(1)</code></pre>
+<p>測試 Router 可在 <code>global.plugins</code> 傳入測試 router；網路請求則以 mock 控制回應。元件測試專注驗證元件互動，跨頁面的完整登入／結帳流程仍建議交給 Playwright 或 Cypress 等端對端（E2E）測試。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 14：元件測試"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "以 Vitest 與 Vue Test Utils 測試 Vue 3 元件的使用者可見行為。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -46,4 +46,14 @@ onMounted(() =&gt; input.value?.focus())
   &lt;input ref="searchInput" aria-label="搜尋" /&gt;
 &lt;/template&gt;</code></pre>
 <p><code>useTemplateRef</code> 適用 Vue 3.5 以上。較早的 Vue 3 版本可用 <code>const input = ref(null)</code>，並在模板使用相同名稱的 <code>ref="input"</code>。DOM ref 只有掛載後才有值，條件渲染移除元素時也會回到 <code>null</code>。</p>
+<h3>元件 Ref 與 defineExpose</h3>
+<p>使用 <code>&lt;script setup&gt;</code> 的子元件預設是封閉的，父元件透過 template ref 取得子元件實例時，看不到內部變數與方法。若確實需要讓父元件呼叫子元件方法（例如焦點控制或表單重置），才用 <code>defineExpose</code> 明確開放：</p>
+<pre><code class="html">&lt;!-- SearchInput.vue --&gt;
+&lt;script setup&gt;
+import { useTemplateRef } from 'vue'
+const input = useTemplateRef('el')
+defineExpose({ focus: () =&gt; input.value?.focus() })
+&lt;/script&gt;
+&lt;template&gt;&lt;input ref="el" /&gt;&lt;/template&gt;</code></pre>
+<p>一般狀態同步仍優先用 props/emits 與 <code>v-model</code>，避免過度依賴命令式呼叫。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 05：生命週期與 DOM Refs"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "掌握 Vue 3 onMounted、onUnmounted 與 template ref，正確處理 DOM 和資源清理。"; await base.SetParametersAsync(ParameterView.Empty); } }

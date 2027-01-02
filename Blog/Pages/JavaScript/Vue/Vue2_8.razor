@@ -28,6 +28,6 @@ export default {
     }
   }
 }</code></pre>
-<p>把 <code>axios.create()</code> 的回傳值存入 instance，之後透過該 instance 設定 request/response interceptors，才能集中處理共用標頭或錯誤。前端的 baseURL 與 token 不是安全邊界；授權仍須由伺服器驗證。</p>
+<p>把 <code>axios.create()</code> 的回傳值存入 instance，之後透過該 instance 設定 request/response interceptors，才能集中處理共用標頭或錯誤（補充筆記見 <a href="/vueaxios">Axios 套件</a>）。前端的 baseURL 與 token 不是安全邊界；授權仍須由伺服器驗證。</p>
 <p>Vue 3 也能使用 Axios，但不必為了請求 API 一定安裝它；瀏覽器內建的 fetch 也可完成常見需求。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 08：API 與 Axios"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "在 Vue 2 中使用 Axios instance 呼叫 API，並處理載入、成功與錯誤狀態。"; await base.SetParametersAsync(ParameterView.Empty); } }

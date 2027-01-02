@@ -15,7 +15,10 @@ const user = reactive({ name: 'Mina', active: true })
 user.name = 'Kai'
 
 // 在模板中 ref 會自動解包：{{ count }}</code></pre>
-<p>簡單值或需要重新指派的資料通常用 <code>ref</code>；物件狀態可用 <code>reactive</code>。避免把 reactive 物件解構成普通變數，否則解構出的值可能失去響應性；需要解構時可看 <code>toRefs</code>。</p>
+<p>簡單值或需要重新指派的資料通常用 <code>ref</code>；物件狀態可用 <code>reactive</code>。避免把 reactive 物件解構成普通變數，否則解構出的值可能失去響應性；需要解構時使用 <code>toRefs</code>：</p>
+<pre><code class="javascript">import { reactive, toRefs } from 'vue'
+const state = reactive({ name: 'Mina', role: 'editor' })
+const { name, role } = toRefs(state) // 各自仍是 Ref，保留響應性</code></pre>
 <p>Vue 3 以 Proxy 追蹤 reactive 物件的讀寫，巢狀物件、陣列索引，以及新增或刪除屬性都能觸發更新；不需要 Vue 2 的 <code>Vue.set</code>。可以把流程想成「讀取時追蹤依賴、寫入時通知依賴」，Vue 會更新受影響的畫面與 computed。請透過 reactive proxy 修改資料，不要改動原始物件後期待畫面同步。</p>
 <h3>Computed：衍生資料</h3>
 <pre><code class="javascript">import { computed, ref } from 'vue'
@@ -23,7 +26,7 @@ user.name = 'Kai'
 const price = ref(120)
 const quantity = ref(2)
 const total = computed(() =&gt; price.value * quantity.value)</code></pre>
-<p><code>computed</code> 會依賴來源快取結果，來源改變才重新計算。適合篩選、總和、格式化等衍生值；不要在 computed 裡修改其他狀態。</p>
+<p><code>computed</code> 會依賴來源快取結果，來源改變才重新計算；一般方法（函式）則每次重渲染都會重新執行。適合篩選、總和、格式化等衍生值；不要在 computed 裡修改其他狀態。少數需要雙向轉換的情境也可提供可寫式 <code>computed({ get, set })</code>。</p>
 <h3>Watch：回應變化</h3>
 <pre><code class="javascript">import { ref, watch } from 'vue'
 
@@ -32,6 +35,12 @@ watch(keyword, (newValue, oldValue) =&gt; {
   console.log(`搜尋字詞由 ${oldValue} 變成 ${newValue}`)
 })</code></pre>
 <p><code>watch</code> 適合有副作用的工作，例如同步網址、延遲搜尋或呼叫 API。只要由既有狀態推導另一個值，優先用 computed。監看 reactive 物件的巢狀變化需留意 deep watch 的成本。</p>
+<p><code>watch</code> 常用第三個參數控制執行時機：<code>immediate: true</code>（建立時立即執行）、<code>deep: true</code>（深度監看巢狀屬性）、<code>once: true</code>（僅觸發一次）與 <code>flush: 'post'</code>（在 DOM 更新後執行）。非同步請求建議搭配清理函式避免競態：</p>
+<pre><code class="javascript">watch(keyword, (newQuery, oldQuery, onCleanup) =&gt; {
+  const controller = new AbortController()
+  fetch(`/api/search?q=${encodeURIComponent(newQuery)}`, { signal: controller.signal })
+  onCleanup(() =&gt; controller.abort())
+}, { immediate: false })</code></pre>
 <p><code>watchEffect</code> 會立即執行一次，並自動追蹤函式中讀取的響應式值；適合依賴來源不固定的簡單副作用。需要明確指定來源、取得新舊值或控制執行時機時，用 <code>watch</code> 較清楚。</p>
 <pre><code class="javascript">import { ref, watchEffect } from 'vue'
 const keyword = ref('Vue')

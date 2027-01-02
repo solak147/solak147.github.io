@@ -24,5 +24,19 @@ export default new Vuex.Store({
   }
 })</code></pre>
 <p>Mutation 是同步修改 state 的唯一慣例入口；Action 負責非同步工作並呼叫 <code>commit</code>。在根 Vue 實例傳入 <code>store</code> 後，元件可用 <code>this.$store.state.count</code>、<code>commit</code> 與 <code>dispatch</code>。</p>
-<p>大型 Vuex store 可拆成 modules，並以 namespace 區隔名稱。Vue 3 新專案通常使用 Pinia；它沒有 Vuex 的 mutations 層，並以多個 store 組織功能。</p>
+<p>大型 Vuex store 可拆成 modules，並以 <code>namespaced: true</code> 區隔名稱。元件內常見搭配 <code>mapState</code>、<code>mapGetters</code>、<code>mapMutations</code> 與 <code>mapActions</code> 簡化寫法：</p>
+<pre><code class="javascript">// store/modules/user.js
+export default {
+  namespaced: true,
+  state: () =&gt; ({ name: 'Mina' }),
+  mutations: { setName(state, name) { state.name = name } }
+}
+
+// 元件中
+import { mapState, mapMutations } from 'vuex'
+export default {
+  computed: { ...mapState('user', ['name']) },
+  methods: { ...mapMutations('user', ['setName']) }
+}</code></pre>
+<p>Vue 3 新專案通常使用 Pinia；它沒有 Vuex 的 mutations 層，並以多個 store 組織功能。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 07：Vuex 3 狀態管理"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "理解 Vuex 3 的 state、getters、mutations、actions 與 modules。"; await base.SetParametersAsync(ParameterView.Empty); } }

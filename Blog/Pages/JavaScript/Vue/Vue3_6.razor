@@ -25,7 +25,7 @@ function submit() {
     &lt;button :disabled="!name.trim() || !agreed"&gt;送出&lt;/button&gt;
   &lt;/form&gt;
 &lt;/template&gt;</code></pre>
-<p><code>.prevent</code> 阻止瀏覽器預設送出行為；<code>.trim</code> 自動移除文字前後空白。驗證錯誤應明確顯示並提供可理解的欄位標籤。checkbox 可綁 boolean 或陣列，radio 適合單選，select 可直接用 <code>v-model</code> 綁定目前選項。</p>
+<p><code>.prevent</code> 阻止瀏覽器預設送出行為；<code>v-model</code> 常用修飾子有 <code>.trim</code>（去除前後空白）、<code>.number</code>（嘗試轉為數值型別）與 <code>.lazy</code>（改在 <code>change</code> 事件而非每次 <code>input</code> 時同步）。驗證錯誤應明確顯示並提供可理解的欄位標籤。checkbox 可綁 boolean 或陣列，radio 適合單選，select 可直接用 <code>v-model</code> 綁定目前選項。</p>
 <pre><code class="html">&lt;label&gt;&lt;input type="checkbox" value="vue" v-model="topics" /&gt; Vue&lt;/label&gt;
 &lt;label&gt;&lt;input type="checkbox" value="css" v-model="topics" /&gt; CSS&lt;/label&gt;
 &lt;select v-model="level"&gt;

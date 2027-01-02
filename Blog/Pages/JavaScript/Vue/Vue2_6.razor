@@ -20,4 +20,14 @@ export default new Router({
 })</code></pre>
 <p>根元件模板使用 <code>&lt;router-link to="/"&gt;</code> 導覽、<code>&lt;router-view&gt;</code> 顯示匹配頁面；頁面內用 <code>this.$route.params.id</code> 讀取參數，或用 <code>this.$router.push('/')</code> 程式導覽。</p>
 <p>History 模式需要網站伺服器把未知路徑回退到 <code>index.html</code>，否則直接重整子路徑會 404。Vue 3 專案使用 Vue Router 4，設定方式有差異。</p>
+<h3>巢狀路由、404 與導覽守衛</h3>
+<pre><code class="javascript">// 萬用 404 路由（Vue Router 3 使用 '*'，Router 4 改為 '/:pathMatch(.*)*'）
+{ path: '*', component: NotFound }
+
+// 全域前置守衛（必須呼叫 next()，與 Router 4 可直接 return 不同）
+router.beforeEach((to, from, next) =&gt; {
+  if (to.meta.requiresAuth &amp;&amp; !isLoggedIn()) next('/login')
+  else next()
+})</code></pre>
+<p>巢狀頁面使用 <code>children</code> 陣列搭配父元件內的 <code>&lt;router-view /&gt;</code>。維護舊專案時若看到 console 跳出 <code>NavigationDuplicated</code>，通常是重複 <code>$router.push</code> 到目前相同網址，可在呼叫處加 <code>.catch(() =&gt; {})</code> 處理。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 06：Vue Router 3"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 Vue Router 3 設定 Vue 2 路由、參數、導覽與 History 模式。"; await base.SetParametersAsync(ParameterView.Empty); } }

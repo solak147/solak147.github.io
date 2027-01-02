@@ -33,8 +33,9 @@ const count = ref(0)
   &lt;button &#64;click="count++"&gt;已點擊 {{ count }} 次&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <p><code>v-if</code> 會依條件建立或移除元素；只切換可見狀態時可用 <code>v-show</code>。清單的每個項目都應提供穩定且唯一的 <code>:key</code>，避免更新時錯配 DOM。</p>
+<p><b>常見踩雷：</b>在 Vue 3 中，<b><code>v-if</code> 的優先級高於 <code>v-for</code></b>（與 Vue 2 相反），因此不應將兩者寫在同一元素上，否則 <code>v-if</code> 讀不到 <code>v-for</code> 的區域變數。若要依條件過濾列表，優先改用 <code>computed</code>；若要控制整個清單是否顯示，將 <code>v-if</code> 放在外層或 <code>&lt;template v-for&gt;</code> 內層。</p>
 <h3>常用指令速查</h3>
-<ul><li><code>v-text</code> 顯示文字，<code>v-html</code> 插入 HTML（只對可信內容使用）。</li><li><code>v-bind</code> 綁定屬性，縮寫 <code>:</code>。</li><li><code>v-on</code> 綁定事件，縮寫 <code>&#64;</code>；可用 <code>&#64;click.once</code> 等修飾子。</li><li><code>v-if / v-else-if / v-else</code> 條件渲染；<code>v-for</code> 迭代清單。</li><li><code>v-model</code> 建立表單欄位的雙向綁定，詳見 <a href="/vue3-6">06｜表單、列表與驗證</a>。</li></ul>
+<ul><li><code>v-text</code> 顯示文字，<code>v-html</code> 插入 HTML（只對可信內容使用）。</li><li><code>v-bind</code> 綁定屬性，縮寫 <code>:</code>。</li><li><code>v-on</code> 綁定事件，縮寫 <code>&#64;</code>；常見修飾子如 <code>.prevent</code>（阻止預設行為）、<code>.stop</code>（停止冒泡）、<code>.self</code>（僅目標本身觸發）、<code>.once</code>，以及按鍵修飾子 <code>&#64;keyup.enter</code>。</li><li><code>v-if / v-else-if / v-else</code> 條件渲染；<code>v-for</code> 迭代清單。</li><li><code>v-model</code> 建立表單欄位的雙向綁定，詳見 <a href="/vue3-6">06｜表單、列表與驗證</a>。</li></ul>
 <p>模板中的運算應保持簡單；較複雜的顯示邏輯移到 computed，事件處理移到函式，會更容易維護。</p>
 <h3>依狀態切換 class 與 style</h3>
 <p>除了綁定文字與屬性，也常依狀態切換樣式。class 可綁物件或陣列；style 可綁 JavaScript 物件：</p>
