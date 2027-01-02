@@ -1,0 +1,108 @@
+@using System
+
+@if (prevChapter is not null || nextChapter is not null)
+{
+    <nav class="chapter-pager" aria-label="章節導覽">
+        @if (prevChapter is not null)
+        {
+            <a class="chapter-pager-link is-prev" href="@prevChapter.Href">
+                <span class="chapter-pager-label">← 上一章</span>
+                <span class="chapter-pager-title">@prevChapter.Title</span>
+            </a>
+        }
+        else
+        {
+            <span class="chapter-pager-spacer" aria-hidden="true"></span>
+        }
+
+        @if (nextChapter is not null)
+        {
+            <a class="chapter-pager-link is-next" href="@nextChapter.Href">
+                <span class="chapter-pager-label">下一章 →</span>
+                <span class="chapter-pager-title">@nextChapter.Title</span>
+            </a>
+        }
+    </nav>
+}
+
+@code {
+    [Parameter]
+    public string CurrentUri { get; set; } = "";
+
+    private sealed record ChapterItem(string Href, string Title);
+
+    private static readonly ChapterItem[] Vue3Chapters =
+    {
+        new("/vue3-1", "01｜認識 Vue 3 與建立專案"),
+        new("/vue3-2", "02｜模板語法與指令"),
+        new("/vue3-3", "03｜響應式、Computed 與 Watch"),
+        new("/vue3-4", "04｜元件、Props 與 Emits"),
+        new("/vue3-5", "05｜生命週期與 DOM Refs"),
+        new("/vue3-6", "06｜表單、列表與驗證"),
+        new("/vue3-7", "07｜Vue Router 路由"),
+        new("/vue3-8", "08｜Pinia 狀態管理"),
+        new("/vue3-9", "09｜API 與 Composable（基礎篇收尾）"),
+        new("/vue3-10", "10｜進階路由與導覽守衛"),
+        new("/vue3-11", "11｜Transition、Teleport 與 KeepAlive"),
+        new("/vue3-12", "12｜自訂指令與 Plugin"),
+        new("/vue3-13", "13｜效能與非同步元件"),
+        new("/vue3-14", "14｜元件測試"),
+        new("/vue3-15", "15｜Vue 3 + TypeScript 基礎"),
+        new("/vue3-16", "16｜Vite 設定、環境變數與部署"),
+        new("/vue3-17", "17｜錯誤處理與 Vue Devtools 除錯")
+    };
+
+    private static readonly ChapterItem[] Vue2Chapters =
+    {
+        new("/vue2-1", "01｜版本定位與專案入門"),
+        new("/vue2-2", "02｜模板、指令與表單"),
+        new("/vue2-3", "03｜資料、Computed、Watch 與生命週期"),
+        new("/vue2-4", "04｜元件、Props、Events 與 Slots"),
+        new("/vue2-5", "05｜Vue 2 響應式限制"),
+        new("/vue2-6", "06｜Vue Router 3"),
+        new("/vue2-7", "07｜Vuex 3 狀態管理"),
+        new("/vue2-8", "08｜API 與 Axios"),
+        new("/vue2-9", "09｜Vue 2 到 Vue 3 遷移對照"),
+        new("/vue2-10", "10｜Mixins、EventBus、.sync 與樣式穿透")
+    };
+
+    private static readonly Dictionary<string, string> LegacyAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["vuefilter"] = "/vue3-2",
+        ["vuerender"] = "/vue3-3",
+        ["vueemit"] = "/vue3-4",
+        ["vuecomponentstr"] = "/vue3-4",
+        ["vue1"] = "/vue3-5",
+        ["vuevuex"] = "/vue3-8"
+    };
+
+    private ChapterItem? prevChapter;
+    private ChapterItem? nextChapter;
+
+    protected override void OnParametersSet()
+    {
+        prevChapter = null;
+        nextChapter = null;
+
+        var rawPath = Nav.ToBaseRelativePath(string.IsNullOrEmpty(CurrentUri) ? Nav.Uri : CurrentUri)
+            .Split('?', '#')[0]
+            .Trim('/');
+
+        var canonicalHref = LegacyAliases.TryGetValue(rawPath, out var mapped)
+            ? mapped
+            : "/" + rawPath;
+
+        if (!TryResolvePager(Vue3Chapters, canonicalHref))
+            TryResolvePager(Vue2Chapters, canonicalHref);
+    }
+
+    private bool TryResolvePager(ChapterItem[] series, string href)
+    {
+        var index = Array.FindIndex(series, c => string.Equals(c.Href, href, StringComparison.OrdinalIgnoreCase));
+        if (index < 0) return false;
+
+        prevChapter = index > 0 ? series[index - 1] : null;
+        nextChapter = index < series.Length - 1 ? series[index + 1] : null;
+        return true;
+    }
+}
