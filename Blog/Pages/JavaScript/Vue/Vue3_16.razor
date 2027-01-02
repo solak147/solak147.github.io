@@ -1,0 +1,47 @@
+@page "/vue3-16"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 16：Vite 設定、環境變數與部署</h1>
+<h2><b>16｜Vite 設定、環境變數與部署</b></h2>
+<p>開發完成後，常見需求包括區分開發／正式 API 位址、解決本機 CORS、設定子路徑部署，以及讓 SPA 路由重新整理不會出現 404。</p>
+<h3>環境變數：.env 與 import.meta.env</h3>
+<p>Vite 只會把以 <code>VITE_</code> 開頭的變數暴露給前端程式碼。不同模式可建立 <code>.env</code>、<code>.env.development</code> 與 <code>.env.production</code>：</p>
+<pre><code class="bash"># .env.development
+VITE_API_BASE=/api
+
+# .env.production
+VITE_API_BASE=https://api.example.com</code></pre>
+<pre><code class="javascript">const apiBase = import.meta.env.VITE_API_BASE
+const isDev = import.meta.env.DEV</code></pre>
+<p>所有會被打包進前端的變數都是公開的，切勿將 API 秘密金鑰、資料庫密碼或私密 token 放進 <code>VITE_*</code>。</p>
+<h3>vite.config.js：開發代理與子路徑</h3>
+<pre><code class="javascript">import { defineConfig } from 'vite'
+import vue from '&#64;vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  base: '/', // 若部署於 https://example.com/app/ 則改為 '/app/'
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true
+      }
+    }
+  }
+})</code></pre>
+<p><code>server.proxy</code> 只在 <code>npm run dev</code> 本機開發伺服器生效，能把同源的 <code>/api</code> 請求轉發給後端以避開開發期 CORS。正式環境仍需透過 Nginx 反向代理或後端正確設定 CORS。</p>
+<h3>程式碼品質工具</h3>
+<p>專案建立時可在 <code>npm create vue&#64;latest</code> 勾選 ESLint 與 Prettier，統一團隊排版並攔截常見 Vue 錯誤（例如缺少 <code>:key</code> 或混用 <code>v-if</code>/<code>v-for</code>）。建議在 CI 依序執行 lint、<code>type-check</code>、測試與 build。</p>
+<h3>靜態部署與 SPA History Fallback</h3>
+<p>執行 <code>npm run build</code> 後會產出 <code>dist/</code> 靜態檔案。使用 Vue Router 的 History 模式時，主機必須把未知路徑回退到 <code>index.html</code>：</p>
+<pre><code class="nginx">location / {
+  try_files $uri $uri/ /index.html;
+}</code></pre>
+<ul>
+  <li>Nginx：加上 <code>try_files</code> 規則；若想預壓縮靜態檔，可參考站內 <a href="/vuegzip">gzip 壓縮</a> 筆記。</li>
+  <li>GitHub Pages：不支援伺服器 rewrite，需評估改用 Hash 模式或使用 404 回退／預渲染。</li>
+  <li>Vercel / Netlify：依平台規則設定 rewrite 至 <code>/index.html</code>。</li>
+</ul>
+<p>若需要完整的 SEO、SSR 或靜態預渲染，可延伸閱讀站內 Nuxt 系列（例如 <a href="/nuxt3env">Nuxt3 環境建置</a>）。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 16：Vite 設定、環境變數與部署"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "說明 Vite 環境變數 import.meta.env、server.proxy、base 子路徑、ESLint/Prettier 與 SPA History 模式部署設定。"; await base.SetParametersAsync(ParameterView.Empty); } }

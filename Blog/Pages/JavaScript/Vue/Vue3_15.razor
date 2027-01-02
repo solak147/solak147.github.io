@@ -1,0 +1,61 @@
+@page "/vue3-15"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 3 進階 15：Vue 3 + TypeScript 基礎</h1>
+<h2><b>15｜Vue 3 + TypeScript 基礎</b></h2>
+<p>在 <code>npm create vue&#64;latest</code> 建立專案時啟用 TypeScript，就能在單檔元件中使用 <code>&lt;script setup lang="ts"&gt;</code> 獲得模板與邏輯的靜態型別檢查。官方建議搭配 <code>vue-tsc</code> 在建置前檢查 <code>.vue</code> 檔案型別，並使用 Vue 官方編輯器擴充套件（Vue - Official）。</p>
+<h3>ref 與 reactive 型別</h3>
+<pre><code class="typescript">import { computed, reactive, ref } from 'vue'
+
+interface User {
+  id: number
+  name: string
+}
+
+const count = ref(0) // 自動推導為 Ref&lt;number&gt;
+const user = ref&lt;User | null&gt;(null)
+const form = reactive&lt;{ title: string; published: boolean }&gt;({
+  title: '',
+  published: false
+})
+
+const displayName = computed(() =&gt; user.value?.name ?? '訪客')</code></pre>
+<p>簡單初始值交給 TypeScript 自動推導即可；初始為 <code>null</code> 或空陣列時（例如 <code>ref&lt;User[]&gt;([])</code>），明確指定泛型能避免後續被推導成 <code>never[]</code>。</p>
+<h3>defineProps、defineEmits 與 defineModel</h3>
+<pre><code class="html">&lt;script setup lang="ts"&gt;
+const props = withDefaults(
+  defineProps&lt;{
+    label: string
+    disabled?: boolean
+  }&gt;(),
+  { disabled: false }
+)
+
+const emit = defineEmits&lt;{
+  submit: [value: string]
+  cancel: []
+}&gt;()
+
+const model = defineModel&lt;string&gt;({ default: '' })
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;input v-model="model" :disabled="props.disabled" /&gt;
+  &lt;button &#64;click="emit('submit', model)"&gt;{{ props.label }}&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<p>使用型別參數宣告 <code>defineProps&lt;T&gt;()</code> 與 <code>defineEmits&lt;T&gt;()</code> 後，父元件傳錯 prop 型別或事件 payload 都會在編譯與編輯器階段提示。Vue 3.5 以上也可搭配響應式 props 解構簡化預設值寫法。</p>
+<h3>provide / inject 的 InjectionKey</h3>
+<p>字串 key 無法自動帶出型別，實務上建議使用 <code>InjectionKey&lt;T&gt;</code> 共用符號與型別：</p>
+<pre><code class="typescript">// keys.ts
+import type { InjectionKey, Ref } from 'vue'
+export const ThemeKey: InjectionKey&lt;Ref&lt;'light' | 'dark'&gt;&gt; = Symbol('theme')
+
+// 祖先元件
+provide(ThemeKey, ref('dark'))
+
+// 深層子元件
+const theme = inject(ThemeKey) // 型別為 Ref&lt;'light' | 'dark'&gt; | undefined</code></pre>
+<h3>建置時檢查型別</h3>
+<p>Vite 的 <code>npm run build</code> 主要負責打包，本身不會執行完整 TypeScript 型別檢查。請在 <code>package.json</code> 保留 <code>vue-tsc --noEmit</code>（或模板內建的 <code>type-check</code> script），在 CI 與發佈前一起驗證。</p>
+<p>更多 Vite 建置與環境設定見下一章 <a href="/vue3-16">16｜Vite 設定、環境變數與部署</a>。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 進階 15：Vue 3 + TypeScript 基礎"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "在 Vue 3 <script setup lang='ts'> 中為 ref、reactive、props、emits、defineModel 與 InjectionKey 加上型別，並使用 vue-tsc 檢查。"; await base.SetParametersAsync(ParameterView.Empty); } }

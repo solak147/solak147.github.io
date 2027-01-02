@@ -1,0 +1,55 @@
+@page "/vue2-10"
+@inherits Blog.Base.Base
+
+<h1 style="display: none;">Vue 2 教學 10：舊專案常見寫法：Mixins、EventBus、.sync 與樣式穿透</h1>
+<h2><b>10｜舊專案常見寫法：Mixins、EventBus、.sync 與樣式穿透</b></h2>
+<p>接手既有 Vue 2 專案時，除了基本 Options API，還常會看到 <code>mixins</code>、EventBus、<code>.sync</code> 修飾子與舊版樣式穿透語法。新功能建議盡量避免繼續擴散這些模式，但維護時必須能正確閱讀與除錯。</p>
+<h3>Mixins（混入）與 Vue.extend</h3>
+<p><code>mixins</code> 用來把多個元件共用的 <code>data</code>、<code>methods</code> 或生命週期合併進元件：</p>
+<pre><code class="javascript">const paginationMixin = {
+  data() { return { page: 1 } },
+  methods: { nextPage() { this.page++ } }
+}
+
+export default {
+  mixins: [paginationMixin]
+}</code></pre>
+<p>維護痛點是「屬性來源不明確」與「命名衝突」：同名 <code>data</code>/<code>methods</code> 預設以元件本身覆蓋 mixin，生命週期 hook 則會合併並先執行 mixin 的版本。另外舊專案也偶爾使用 <code>Vue.extend({ ... })</code> 建立元件建構函式（搭配 TypeScript 或手動 <code>$mount</code>）。遷移 Vue 3 時通常改寫成 composable。</p>
+<h3>EventBus（$on / $off / $once）</h3>
+<p>沒有導入 Vuex 的舊專案常建立一個空 Vue 實例當作全域事件匯流排：</p>
+<pre><code class="javascript">// bus.js
+import Vue from 'vue'
+export const bus = new Vue()
+
+// 發送端
+bus.$emit('toast', '儲存成功')
+
+// 接收端（務必在 beforeDestroy 解除監聽）
+created() { bus.$on('toast', this.showToast) },
+beforeDestroy() { bus.$off('toast', this.showToast) }</code></pre>
+<p>忘記 <code>$off</code> 會造成重複觸發與記憶體洩漏。Vue 3 已移除 <code>$on</code>、<code>$off</code>、<code>$once</code> 實例方法；遷移時應改用 props/emits、provide/inject 或 Pinia（必要時才用 <code>mitt</code> 等極簡事件套件）。</p>
+<h3>.sync 修飾子與自訂 v-model</h3>
+<p>Vue 2 每個元件預設只能有一個 <code>v-model</code>（對應 <code>value</code> prop 與 <code>input</code> event；若要改名需寫 <code>model: { prop, event }</code>）。需要多個「類雙向綁定」時，舊專案常使用 <code>.sync</code>：</p>
+<pre><code class="html">&lt;!-- 父元件：語法糖，展開為 :visible="open" &#64;update:visible="open = $event" --&gt;
+&lt;BaseDialog :visible.sync="open" /&gt;
+
+&lt;!-- 子元件 --&gt;
+&lt;script&gt;
+export default {
+  props: ['visible'],
+  methods: {
+    close() { this.$emit('update:visible', false) }
+  }
+}
+&lt;/script&gt;</code></pre>
+<p>Vue 3 已移除 <code>.sync</code>，並統一整合為可帶參數的 <code>v-model:visible="open"</code>。</p>
+<h3>Scoped CSS 樣式穿透</h3>
+<p>當父元件使用 <code>&lt;style scoped&gt;</code> 卻需要覆蓋子元件或 UI 套件內部樣式時，Vue 2 舊專案會出現三種寫法（依預處理器而異）：</p>
+<pre><code class="css">/* 原生 CSS（Vue Loader） */
+.wrapper &gt;&gt;&gt; .inner { color: red; }
+
+/* SCSS / Sass 常見舊寫法 */
+.wrapper /deep/ .inner { color: red; }
+.wrapper ::v-deep .inner { color: red; }</code></pre>
+<p>遷移到 Vue 3 時，請統一改寫為 <code>:deep(.inner)</code>。更多版本差異可對照 <a href="/vue2-9">09｜Vue 2 到 Vue 3 遷移對照</a>。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 10：Mixins、EventBus、.sync 與樣式穿透"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "維護 Vue 2 舊專案時常見的 mixins、Vue.extend、EventBus、.sync 修飾子與 scoped CSS 穿透寫法解析。"; await base.SetParametersAsync(ParameterView.Empty); } }

@@ -8,9 +8,15 @@
   <li>根實例：Vue 2 的 <code>new Vue({ ... }).$mount('#app')</code> → Vue 3 的 <code>createApp(App).mount('#app')</code>。</li>
   <li>響應式：Vue 2 對新增物件屬性與陣列索引有偵測限制；Vue 3 使用 Proxy。</li>
   <li>生命週期：<code>beforeDestroy/destroyed</code> → <code>beforeUnmount/unmounted</code>。</li>
-  <li>元件 <code>v-model</code>：Vue 2 預設 <code>value/input</code>；Vue 3 預設 <code>modelValue/update:modelValue</code>。</li>
+  <li>根節點：Vue 2 模板僅允許單一根元素；Vue 3 支援 Fragment 多根節點。</li>
+  <li><code>v-if</code> 與 <code>v-for</code> 優先級：Vue 2 中 <code>v-for</code> 優先於 <code>v-if</code>；Vue 3 相反（<code>v-if</code> 優先），兩者都應避免寫在同一元素。</li>
+  <li>元件 <code>v-model</code> 與修飾子：Vue 2 預設 <code>value/input</code> 並另用 <code>.sync</code>；Vue 3 統一為 <code>modelValue/update:modelValue</code> 與具名 <code>v-model:prop</code>，並移除 <code>.sync</code> 與 <code>.native</code>。</li>
+  <li>實例事件與屬性：Vue 3 移除 <code>$on/$off/$once</code>（EventBus 無法直接沿用），並將 <code>$listeners</code> 併入 <code>$attrs</code>。</li>
+  <li>邏輯重用與全域屬性：Vue 2 常見 <code>mixins</code> 與 <code>Vue.prototype.$xxx</code>；Vue 3 改用 composable 與 <code>app.config.globalProperties.$xxx</code>。</li>
+  <li>Scoped CSS 穿透：Vue 2 的 <code>&gt;&gt;&gt;</code>、<code>/deep/</code>、<code>::v-deep</code> → Vue 3 統一改為 <code>:deep(.selector)</code>。</li>
   <li>Filters：Vue 2 有模板 Filter；Vue 3 移除，改用 computed 或函式。</li>
-  <li>生態套件：Vue Router 3 → 4；Vuex 3 → 4，Vue 3 新專案可考慮 Pinia。</li>
+  <li>生態套件：Vue Router 3 → 4（萬用路由 <code>*</code> 改為 <code>/:pathMatch(.*)*</code>，守衛可改用 return 取代 <code>next()</code>）；Vuex 3 → 4，Vue 3 新專案可考慮 Pinia。</li>
 </ul>
-<p>遷移建議先盤點元件與套件，逐項處理官方遷移指南列出的 breaking changes，再跑既有測試與主要使用流程。不要只替換 Vue 核心版本就假設所有插件都相容。</p>
+<p>大型專案若無法一次升級，可評估官方的 <code>&#64;vue/compat</code> 建置版本進行漸進式遷移。遷移建議先盤點元件與套件，逐項處理官方遷移指南列出的 breaking changes，再跑既有測試與主要使用流程。不要只替換 Vue 核心版本就假設所有插件都相容。</p>
+<p>維護舊專案常見的 <code>mixins</code>、EventBus、<code>.sync</code> 與樣式穿透細節可參考 <a href="/vue2-10">10｜舊專案常見寫法</a>；準備學習新架構可從 <a href="/vue3-1">Vue 3 教學 01：認識 Vue 3 與建立專案</a> 開始。</p>
 @code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 2 教學 09：Vue 2 到 Vue 3 遷移對照"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "整理 Vue 2 到 Vue 3 的實例、響應式、生命週期、v-model、Filter 與套件差異。"; await base.SetParametersAsync(ParameterView.Empty); } }

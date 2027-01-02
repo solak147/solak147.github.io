@@ -1,8 +1,8 @@
 @page "/vue3-9"
 @inherits Blog.Base.Base
 
-<h1 style="display: none;">Vue 3 教學 09：API、Composable 與收尾</h1>
-<h2><b>09｜API、Composable 與收尾</b></h2>
+<h1 style="display: none;">Vue 3 教學 09：API 與 Composable（基礎篇收尾）</h1>
+<h2><b>09｜API 與 Composable（基礎篇收尾）</b></h2>
 <p>瀏覽器內建 <code>fetch</code> 可呼叫 HTTP API，不一定要額外安裝 Axios。請求需要處理載入中、錯誤與空資料等狀態；<code>fetch</code> 遇到 HTTP 4xx/5xx 不會自動 reject，因此要檢查 <code>response.ok</code>。</p>
 <h3>在元件載入資料</h3>
 <pre><code class="html">&lt;script setup&gt;
@@ -38,7 +38,7 @@ onMounted(loadPosts)
   &lt;button &#64;click="loadPosts" :disabled="loading"&gt;重新載入&lt;/button&gt;
 &lt;/template&gt;</code></pre>
 <p>實際專案需依 API 規格處理授權、回應格式與取消請求；不要把秘密金鑰放在前端程式碼。</p>
-<p>若專案已採用 Axios，也可用 <code>axios.create({ baseURL, timeout })</code> 建立專用實例，再在該實例註冊 request/response interceptors，集中處理認證標頭或共通錯誤。記得使用 <code>create</code> 回傳的實例發送請求；只呼叫 <code>axios.create()</code> 而不保存回傳值，不會改變全域 Axios 設定。</p>
+<p>若專案已採用 Axios（補充筆記見 <a href="/vueaxios">Axios 套件</a>），也可用 <code>axios.create({ baseURL, timeout })</code> 建立專用實例，再在該實例註冊 request/response interceptors，集中處理認證標頭或共通錯誤。記得使用 <code>create</code> 回傳的實例發送請求；只呼叫 <code>axios.create()</code> 而不保存回傳值，不會改變全域 Axios 設定。</p>
 <h3>抽成 Composable</h3>
 <p>當不同元件重複使用相同的狀態與邏輯，可建立以 <code>use</code> 開頭的 composable。回傳 refs 與操作函式可保留響應性，讓畫面元件負責呈現，邏輯獨立重用：</p>
 <pre><code class="javascript">// src/composables/useCounter.js
@@ -59,7 +59,7 @@ const { count, doubled, increment } = useCounter()
   &lt;p&gt;{{ count }} × 2 = {{ doubled }}&lt;/p&gt;
   &lt;button &#64;click="increment"&gt;增加&lt;/button&gt;
 &lt;/template&gt;</code></pre>
-<h3>學習路線回顧</h3>
+<h3>基礎篇學習路線回顧</h3>
 <ol><li>模板用指令描述畫面。</li><li>ref/reactive 管理狀態，computed 推導資料，watch 執行副作用。</li><li>元件用 props/emits 建立明確的父子資料流。</li><li>Router 管理網址與頁面，Pinia 管理跨元件共享狀態。</li><li>API 請求處理載入、成功與錯誤，再視重複需求抽成 composable。</li></ol>
-<p>接下來可用這些概念完成小型待辦或文章瀏覽應用，再依需求加入測試、型別、驗證與部署設定。</p>
-@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 09：API、Composable 與收尾"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 fetch 載入 API 資料、呈現載入與錯誤狀態，並整理 Vue 3 composable 的用途。"; await base.SetParametersAsync(ParameterView.Empty); } }
+<p>完成基礎篇後，可接著閱讀進階章節：<a href="/vue3-10">10｜進階路由與導覽守衛</a>、<a href="/vue3-11">11｜Transition、Teleport 與 KeepAlive</a>、<a href="/vue3-12">12｜自訂指令與 Plugin</a>、<a href="/vue3-13">13｜效能與非同步元件</a>、<a href="/vue3-14">14｜元件測試</a>、<a href="/vue3-15">15｜Vue 3 + TypeScript 基礎</a> 與 <a href="/vue3-16">16｜Vite 設定、環境變數與部署</a>。</p>
+@code { public override async Task SetParametersAsync(ParameterView parameters) { parameters.SetParameterProperties(this); seo.pageTitle = "Vue 3 教學 09：API 與 Composable（基礎篇收尾）"; seo.metaTitle = seo.pageTitle; seo.metaDescription = "使用 fetch 載入 API 資料、呈現載入與錯誤狀態，整理 Vue 3 composable 用途並銜接進階章節。"; await base.SetParametersAsync(ParameterView.Empty); } }
