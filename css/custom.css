@@ -223,3 +223,16 @@ html, body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .project-card { animation: none !important; }
 }
+
+.chapter-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 46px; padding-top: 24px; border-top: 1px solid var(--line); }
+.chapter-pager-spacer { display: block; }
+.chapter-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border: 1px solid #eae8df; border-radius: 12px 4px 12px 4px; color: var(--ink); background: linear-gradient(145deg, #fffefa, #fbfaf5); text-decoration: none; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.chapter-pager-link.is-next { text-align: right; align-items: flex-end; }
+.chapter-pager-link:hover { transform: translateY(-2px); border-color: #d9c3a5; color: var(--ink); box-shadow: 0 12px 26px rgba(37,43,36,.07); }
+.chapter-pager-label { color: #a08057; font-size: 11px; font-weight: 650; letter-spacing: .06em; }
+.chapter-pager-title { color: #27382e; font-size: 14px; font-weight: 600; line-height: 1.5; }
+@media (max-width: 700px) {
+    .chapter-pager { grid-template-columns: 1fr; gap: 10px; margin-top: 34px; padding-top: 20px; }
+    .chapter-pager-spacer { display: none; }
+    .chapter-pager-link.is-next { text-align: left; align-items: flex-start; }
+}
